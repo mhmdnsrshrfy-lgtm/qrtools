@@ -865,7 +865,7 @@ noscript .ns{display:block;background:var(--red-s);color:var(--red);text-align:c
             <div class="logo-controls">
               <div>
                 <span class="lbl">حجم الشعار</span>
-                <div class="range-row"><input type="range" id="logoSizeRange" min="16" max="32" step="1" value="24" aria-label="حجم الشعار"><output id="logoSizeVal">24٪</output></div>
+                <div class="range-row"><input type="range" id="logoSizeRange" min="16" max="28" step="1" value="24" aria-label="حجم الشعار"><output id="logoSizeVal">24٪</output></div>
               </div>
               <label class="switch"><input type="checkbox" id="logoPadToggle" checked><span class="track"><span class="knob"></span></span>حواف آمنة حول الشعار (مستحسن)</label>
             </div>
@@ -1299,7 +1299,7 @@ function buildGeometry(qr,st,logoImg,px){
     if(!d[r*n+c]||isFinder(r,c))continue;
     const x=(c+m)*u, y=(r+m)*u;
     if(inBox(x+u/2,y+u/2))continue;
-    if(st.dots==='dots') dots.push(circP(x+u/2,y+u/2,u*.47));
+    if(st.dots==='dots') dots.push(circP(x+u/2,y+u/2,u*.50));
     else if(st.dots==='rounded') dots.push(rrectP(x,y,u,u,u*.30));
     else dots.push(rectP(x,y,u+.55,u+.55));
   }
