@@ -1276,7 +1276,16 @@ function rrectP(x,y,w,h,r){
     'v'+R2(-(h-2*r))+'a'+R2(r)+' '+R2(r)+' 0 0 1 '+R2(r)+' '+R2(-r)+'z';
 }
 const circP=(cx,cy,r)=>'M'+R2(cx-r)+' '+R2(cy)+'a'+R2(r)+' '+R2(r)+' 0 1 0 '+R2(2*r)+' 0a'+R2(r)+' '+R2(r)+' 0 1 0 '+R2(-2*r)+' 0z';
+function normalizeLogoStyle(st,logoImg){
+  const base=st||state.style;
+  // Logo controls live in state.logo, while saved records may carry them separately.
+  // Normalize them before drawing so preview, PNG, SVG, and history use the same geometry.
+  if(base.logoSize!==undefined && base.logoPad!==undefined)return base;
+  const isCurrent=logoImg===state.logo.img;
+  return {...base,logoSize:isCurrent?state.logo.size:.24,logoPad:isCurrent?state.logo.pad:true};
+}
 function buildGeometry(qr,st,logoImg,px){
+  st=normalizeLogoStyle(st,logoImg);
   const n=qr.modules.size, m=st.margin, N=n+2*m, u=px/N, d=qr.modules.data;
   const dots=[], eyes=[];
   let box=null;
@@ -1308,6 +1317,7 @@ function gradCoords(px,angle){
   return {x1:c-dx,y1:c-dy,x2:c+dx,y2:c+dy};
 }
 function paintCanvas(cv,qr,st,logoImg,px){
+  st=normalizeLogoStyle(st,logoImg);
   cv.width=cv.height=px;
   const ctx=cv.getContext('2d');
   ctx.clearRect(0,0,px,px);
@@ -1339,6 +1349,7 @@ function paintCanvas(cv,qr,st,logoImg,px){
   }
 }
 function buildSVG(qr,st,logoDataUrl,logoImg,px){
+  st=normalizeLogoStyle(st,logoImg);
   const geo=buildGeometry(qr,st,logoImg,px);
   let defs='',fill=st.fg;
   if(st.grad){
@@ -1602,11 +1613,8 @@ function downloadRecord(rec){
   const go=(img)=>{
     try{
       const qr=getQR(rec.payload,rec.style.ecc||'Q');
-      saveBlob(null,''); // placeholder removed below
-    }catch(e){}
-    try{
-      const qr=getQR(rec.payload,rec.style.ecc||'Q');
-      makeCanvas(1024,qr,rec.style,img).toBlob(b=>{
+      const recordStyle={...rec.style,logoSize:rec.logo?.size??.24,logoPad:rec.logo?.pad??true};
+      makeCanvas(1024,qr,recordStyle,img).toBlob(b=>{
         if(b){saveBlob(b,'QR-Nasr-'+rec.type+'-1024px.png');toast('تم تحميل «'+rec.title+'»','ok');}
         else toast('تعذّر التحميل','danger');
       },'image/png');
