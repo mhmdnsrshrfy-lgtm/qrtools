@@ -511,6 +511,24 @@ noscript .ns{display:block;background:var(--red-s);color:var(--red);text-align:c
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* ============ NASR DIGITAL — VISUAL REFRESH ============ */
+:root{--emerald:#126B5B;--emerald-2:#168B73;--emerald-deep:#0A4037;--emerald-ink:#082D28;--mint:#E8F5F0;--mint-2:#F5FAF7;--line:#D9EAE3;--line-2:#BEDFD1;--ink:#102B27;--ink-2:#49665F;--sh-sm:0 4px 16px -8px rgba(8,45,40,.14);--sh-md:0 16px 38px -16px rgba(8,45,40,.22);--r-lg:22px}
+body{background:#FCFEFD}
+#navbar{background:rgba(252,254,253,.91)}
+.brand svg{filter:drop-shadow(0 3px 6px rgba(18,107,91,.2))}
+.hero{padding-bottom:76px}
+.hero-bg{background:radial-gradient(540px 400px at 88% 10%,rgba(22,139,115,.17),transparent 65%),radial-gradient(480px 380px at 4% 88%,rgba(14,116,144,.10),transparent 65%),radial-gradient(320px 260px at 55% 112%,rgba(190,223,49,.14),transparent 60%)}
+.hero h1{letter-spacing:-.7px}
+.btn-primary{background:linear-gradient(135deg,#168B73,#126B5B 62%,#0A5146);box-shadow:0 10px 24px -10px rgba(18,107,91,.55)}
+.card,.tpl,.feat,.hcard,.faq-item{box-shadow:0 3px 16px -10px rgba(8,45,40,.19)}
+.card{border-color:#DDEBE5}
+.card:hover,.tpl:hover,.feat:hover{box-shadow:var(--sh-md)}
+.section-tint{background:linear-gradient(180deg,#F2F8F5,#FCFEFD);border-color:#E6F0EB}
+.eyebrow{letter-spacing:.1px}
+footer{background:linear-gradient(145deg,#082D28,#0A4037 70%,#0C5145)}
+.foot-bottom{border-color:rgba(255,255,255,.14)}
+@media(max-width:640px){.hero{padding-bottom:52px}}
 </style>
 </head>
 <body>
@@ -1012,6 +1030,19 @@ noscript .ns{display:block;background:var(--red-s);color:var(--red);text-align:c
   </div>
 </section>
 
+
+<section class="section section-tint" id="roadmap">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">أفكار للتطوير</span><h2>ما الذي يمكن أن نضيفه لاحقاً؟</h2><p class="lead">اقتراحات قابلة للدراسة لتوسيع الأداة — هذه ليست ميزات متاحة حالياً.</p></div>
+    <div class="feat-grid">
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#2563EB;--tcs:#EAF0FE">▦</span><h3>بطاقات جهات الاتصال</h3><p>إنشاء رمز vCard لمشاركة الاسم والهاتف والبريد ومعلومات العمل مباشرةً إلى دفتر عناوين الهاتف.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#D97706;--tcs:#FCF1E2">✉</span><h3>رموز البريد والتقويم</h3><p>تجهيز رسالة بريد إلكتروني أو موعد تقويم بمسح واحد، مع حقول واضحة وسهلة التعبئة.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#7C3AED;--tcs:#F1EBFD">▤</span><h3>توليد جماعي</h3><p>استيراد قائمة من ملف CSV وإنشاء مجموعة رموز متناسقة قابلة للتنزيل دفعة واحدة.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#128C7E;--tcs:#E4F3F0">▧</span><h3>فحص الرمز قبل الطباعة</h3><p>أداة قراءة تجريبية وتنبيه أوضح إلى التباين وقابلية المسح قبل استخدام التصميم على المطبوعات.</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FAQ ===== -->
 <section class="section" id="faq" style="padding-top:20px">
   <div class="container">
@@ -1067,6 +1098,8 @@ noscript .ns{display:block;background:var(--red-s);color:var(--red);text-align:c
         <a href="#history">رموزي المحفوظة</a>
         <a href="#features">المميزات</a>
         <a href="#faq">الأسئلة الشائعة</a>
+        <a href="about.html">من نحن</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
       </div>
     </div>
     <div>
@@ -1081,7 +1114,7 @@ noscript .ns{display:block;background:var(--red-s);color:var(--red);text-align:c
   </div>
   <div class="container foot-bottom">
     <span>© <span id="yearNow">2026</span> Nasr Digital — جميع الحقوق محفوظة.</span>
-    <span>صُنع بإتقان ليعمل في متصفحك · <a href="#faq">خصوصيتك أولاً</a></span>
+    <span>صُنع بإتقان ليعمل في متصفحك · <a href="privacy.html">سياسة الخصوصية</a></span>
   </div>
 </footer>
 
