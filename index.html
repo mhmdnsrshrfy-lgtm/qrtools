@@ -60,6 +60,7 @@ h1,h2,h3,h4{font-family:var(--fd);line-height:1.35;text-wrap:balance}
 .t-whatsapp{--tc:var(--wa);--tcs:var(--wa-s)}
 .t-text{--tc:var(--violet);--tcs:var(--violet-s)}
 .t-wifi{--tc:var(--cyan);--tcs:var(--cyan-s)}
+.t-vcard{--tc:#A34E16;--tcs:#FFF0E4}
 /* ============ 2. BUTTONS / INPUTS ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14.5px;
   padding:11px 20px;border-radius:12px;transition:transform .18s var(--ease),box-shadow .25s,background .25s,filter .2s;
@@ -239,12 +240,12 @@ input[type=color]::-moz-color-swatch{border:none;border-radius:7px}
 .card-title small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:500;font-family:var(--fb)}
 .head-actions{display:flex;gap:7px}
 /* التبويبات */
-.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:var(--mint-2);border:1px solid var(--line);
+.tabs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--mint-2);border:1px solid var(--line);
   border-radius:14px;padding:4px;margin-bottom:20px}
 #tabInd{position:absolute;top:4px;bottom:4px;border-radius:10px;background:linear-gradient(135deg,var(--emerald-2),var(--emerald));
   box-shadow:0 4px 12px -4px rgba(24,106,91,.5);transition:left .35s var(--ease),width .35s var(--ease)}
-.tabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 4px;
-  font-size:13.5px;font-weight:700;color:var(--ink-2);border-radius:10px;transition:color .25s}
+.tabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 3px;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);border-radius:10px;transition:color .25s}
 .tabs button svg{width:16px;height:16px;color:var(--tc)}
 .tabs button:hover{color:var(--emerald)}
 .tabs button[aria-selected="true"]{color:#fff}
@@ -497,7 +498,7 @@ noscript .ns{display:block;background:var(--red-s);color:var(--red);text-align:c
   .h-toolbar select{width:130px}
   .search-wrap{max-width:none}
   .foot-grid{grid-template-columns:1fr;gap:28px;padding-block:38px 28px}
-  .tabs button{font-size:12.5px;gap:5px}
+  .tabs button{font-size:10.5px;gap:3px;padding-inline:1px}.tabs button svg{width:14px;height:14px}
   .export-row3 .btn{font-size:12px;gap:5px}
   .export-row3 .btn svg{width:15px;height:15px}
 }
@@ -555,6 +556,8 @@ footer{background:#062722;border-top:3px solid #176553}
 #mobileBar{background:rgba(249,250,244,.97);border-color:#D8E2D8}
 @media(max-width:920px){.hero{padding-top:calc(var(--nav-h) + 30px);padding-bottom:44px}}
 @media(max-width:640px){.section{padding-block:54px}.hero{padding-bottom:40px}.hero h1{font-size:clamp(2.05rem,10vw,3rem)}.hero-stats{gap:16px}.hero-stats div b{font-size:21px}}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.t-vcard{--tc:#A34E16;--tcs:#FFF0E4}
 :focus-visible{outline:3px solid #D9F36A;outline-offset:3px}
 .hero-cap{color:#C7D9CE}
 #navProgress{background:linear-gradient(to left,#D9F36A,#9FCFAD,#56A78D)}
@@ -623,7 +626,7 @@ footer{background:#062722;border-top:3px solid #176553}
         <a class="btn btn-ghost" href="#templates">استكشف القوالب</a>
       </div>
       <div class="hero-stats reveal" style="--d:5">
-        <div><b>٤</b><span>أنواع بيانات</span></div>
+        <div><b>٥</b><span>أنواع بيانات</span></div>
         <div><b>٣ × ٣</b><span>أنماط نقاط وعيون</span></div>
         <div><b>2048<small>px</small></b><span>دقة التصدير</span></div>
       </div>
@@ -678,6 +681,9 @@ footer{background:#062722;border-top:3px solid #176553}
           <button role="tab" data-type="wifi" class="t-wifi" aria-selected="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor" stroke="none"/></svg>واي فاي
           </button>
+          <button role="tab" data-type="vcard" class="t-vcard" aria-selected="false" aria-controls="form-vcard" aria-label="بطاقة جهة اتصال" title="بطاقة جهة اتصال">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.8 2-2.7 3.2-2.7s2.5.9 3.2 2.7M15 9h3M15 13h3M15 16h3"/></svg>جهة
+          </button>
         </div>
 
         <!-- رابط -->
@@ -719,6 +725,26 @@ footer{background:#062722;border-top:3px solid #176553}
             <textarea class="inp" id="textInput" dir="auto" maxlength="1500" rows="5" placeholder="اكتب أي نص هنا… سيُعرض كما هو عند مسح الرمز."></textarea>
             <p class="hint">كلما زاد النص زادت كثافة الرمز — النصوص القصيرة أسهل للمسح.</p>
           </div>
+        </div>
+
+        <!-- بطاقة جهة اتصال vCard -->
+        <div class="type-form" id="form-vcard" hidden>
+          <div class="form-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.8 2-2.7 3.2-2.7s2.5.9 3.2 2.7M15 9h3M15 13h3M15 16h3"/></svg>بطاقة جهة اتصال — أضفها إلى دفتر الهاتف بمسح الرمز</div>
+          <div class="grid-2">
+            <div class="field"><label for="vcardGiven">الاسم الأول <span aria-hidden="true">*</span></label><input class="inp" id="vcardGiven" dir="auto" maxlength="80" autocomplete="given-name" placeholder="محمد"></div>
+            <div class="field"><label for="vcardFamily">اسم العائلة</label><input class="inp" id="vcardFamily" dir="auto" maxlength="80" autocomplete="family-name" placeholder="أحمد"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="vcardOrg">الشركة أو المؤسسة</label><input class="inp" id="vcardOrg" dir="auto" maxlength="100" autocomplete="organization" placeholder="اسم الشركة"></div>
+            <div class="field"><label for="vcardTitle">المسمى الوظيفي</label><input class="inp" id="vcardTitle" dir="auto" maxlength="100" autocomplete="organization-title" placeholder="المسمى الوظيفي"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="vcardPhone">رقم الهاتف</label><input class="inp" id="vcardPhone" type="tel" inputmode="tel" dir="ltr" maxlength="30" autocomplete="tel" placeholder="+966 5X XXX XXXX"></div>
+            <div class="field"><label for="vcardEmail">البريد الإلكتروني</label><input class="inp" id="vcardEmail" type="email" inputmode="email" dir="ltr" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
+          </div>
+          <div class="field"><label for="vcardUrl">الموقع الإلكتروني</label><input class="inp" id="vcardUrl" type="url" inputmode="url" dir="ltr" maxlength="300" autocomplete="url" placeholder="https://example.com"></div>
+          <p class="hint">الاسم الأول مطلوب؛ بقية الحقول اختيارية. تُنشأ البطاقة داخل متصفحك ولا تُرفع بياناتها إلى خادم.</p>
+          <p class="field-err" id="vcardErr" role="alert" hidden></p>
         </div>
 
         <!-- واي فاي -->
@@ -999,6 +1025,7 @@ footer{background:#062722;border-top:3px solid #176553}
         <button class="h-chip" data-filter="whatsapp">واتساب <small>0</small></button>
         <button class="h-chip" data-filter="text">نصوص <small>0</small></button>
         <button class="h-chip" data-filter="wifi">واي فاي <small>0</small></button>
+        <button class="h-chip" data-filter="vcard">جهات اتصال <small>0</small></button>
       </div>
       <select class="inp" id="historySort" aria-label="ترتيب السجل">
         <option value="new">الأحدث أولاً</option>
@@ -1065,7 +1092,7 @@ footer{background:#062722;border-top:3px solid #176553}
   <div class="container">
     <div class="sec-head reveal"><span class="eyebrow">أفكار للتطوير</span><h2>ما الذي يمكن أن نضيفه لاحقاً؟</h2><p class="lead">اقتراحات قابلة للدراسة لتوسيع الأداة — هذه ليست ميزات متاحة حالياً.</p></div>
     <div class="feat-grid">
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#2563EB;--tcs:#EAF0FE">▦</span><h3>بطاقات جهات الاتصال</h3><p>إنشاء رمز vCard لمشاركة الاسم والهاتف والبريد ومعلومات العمل مباشرةً إلى دفتر عناوين الهاتف.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#2563EB;--tcs:#EAF0FE">▦</span><h3>رموز SMS والخرائط</h3><p>إنشاء رسالة نصية جاهزة أو رابط موقع جغرافي يفتح مباشرةً في تطبيق الخرائط.</p></article>
       <article class="feat reveal"><span class="tpl-ic" style="--tc:#D97706;--tcs:#FCF1E2">✉</span><h3>رموز البريد والتقويم</h3><p>تجهيز رسالة بريد إلكتروني أو موعد تقويم بمسح واحد، مع حقول واضحة وسهلة التعبئة.</p></article>
       <article class="feat reveal"><span class="tpl-ic" style="--tc:#7C3AED;--tcs:#F1EBFD">▤</span><h3>توليد جماعي</h3><p>استيراد قائمة من ملف CSV وإنشاء مجموعة رموز متناسقة قابلة للتنزيل دفعة واحدة.</p></article>
       <article class="feat reveal"><span class="tpl-ic" style="--tc:#128C7E;--tcs:#E4F3F0">▧</span><h3>فحص الرمز قبل الطباعة</h3><p>أداة قراءة تجريبية وتنبيه أوضح إلى التباين وقابلية المسح قبل استخدام التصميم على المطبوعات.</p></article>
@@ -1084,6 +1111,10 @@ footer{background:#062722;border-top:3px solid #176553}
       <div class="faq-item reveal" style="--d:0">
         <button class="faq-q" aria-expanded="false">هل استخدام صانع QR مجاني فعلاً؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="faq-a"><div><p>نعم، مجاني بالكامل: بدون تسجيل، بدون علامات مائية، وبدون حد لعدد الرموز أو دقة التصدير. جميع أنواع البيانات والتخصيص متاحة للجميع منذ اللحظة الأولى.</p></div></div>
+      </div>
+      <div class="faq-item reveal" style="--d:1">
+        <button class="faq-q" aria-expanded="false">كيف أشارك بيانات جهة اتصال؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a"><div><p>اختر «جهة اتصال»، وأدخل الاسم الأول وأي بيانات أخرى تريد مشاركتها، ثم نزّل الرمز. عند مسحه بهاتف متوافق يظهر خيار إضافة البطاقة إلى دفتر جهات الاتصال. البيانات المكتوبة في البطاقة ستكون مرئية لمن يمسح الرمز.</p></div></div>
       </div>
       <div class="faq-item reveal" style="--d:1">
         <button class="faq-q" aria-expanded="false">هل تنتهي صلاحية الرموز المولّدة؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1140,6 +1171,7 @@ footer{background:#062722;border-top:3px solid #176553}
         <button data-gotype="whatsapp">💬 رسالة واتساب</button>
         <button data-gotype="text">📝 نص حر</button>
         <button data-gotype="wifi">📶 شبكة واي فاي</button>
+        <button data-gotype="vcard">👤 بطاقة جهة اتصال</button>
       </div>
     </div>
   </div>
@@ -1218,6 +1250,7 @@ const IC={
   whatsapp:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5z"/>',
   text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
   wifi:'<path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor" stroke="none"/>',
+  contact:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.8 2-2.7 3.2-2.7s2.5.9 3.2 2.7M15 9h3M15 13h3M15 16h3"/>',
   restore:'<path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
   download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
   trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
@@ -1229,7 +1262,8 @@ const TYPES={
   url:{label:'رابط',icon:'link',cls:'t-url'},
   whatsapp:{label:'واتساب',icon:'whatsapp',cls:'t-whatsapp'},
   text:{label:'نص',icon:'text',cls:'t-text'},
-  wifi:{label:'واي فاي',icon:'wifi',cls:'t-wifi'}
+  wifi:{label:'واي فاي',icon:'wifi',cls:'t-wifi'},
+  vcard:{label:'جهة اتصال',icon:'contact',cls:'t-vcard'}
 };
 const ECC_PCT={L:'7',M:'15',Q:'25',H:'30'};
 const FG_PRESETS=['#186A5B','#0F3D33','#111827','#1D4ED8','#7C3AED','#B91C1C','#0E7490','#9A3412'];
@@ -1246,7 +1280,7 @@ const STORE_KEY='nd_qr_history_v1', SEED_KEY='nd_qr_seeded_v1';
 const DEFAULT_STYLE={fg:'#186A5B',bg:'#FFFFFF',transparent:false,grad:false,fg2:'#0E7490',angle:135,dots:'rounded',eyes:'rounded',margin:4,ecc:'Q'};
 const state={
   type:'url',
-  data:{url:'https://nasr.digital',wa:{cc:'966',phone:'',msg:'مرحباً! 👋'},text:'',wifi:{ssid:'',pass:'',enc:'WPA',hidden:false}},
+  data:{url:'https://nasr.digital',wa:{cc:'966',phone:'',msg:'مرحباً! 👋'},text:'',wifi:{ssid:'',pass:'',enc:'WPA',hidden:false},vcard:{given:'',family:'',org:'',title:'',phone:'',email:'',url:''}},
   style:{...DEFAULT_STYLE},
   logo:{img:null,dataUrl:null,name:'',size:.24,pad:true},
   exportSize:1024
@@ -1298,6 +1332,17 @@ function getQR(payload,ecc){
 }
 /* ================= PAYLOAD ================= */
 const wifiEsc=s=>String(s).replace(/([\\;,:"])/g,'\\$1');
+const vcardEsc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+function foldVCardLine(line){
+  const rows=[];let row='',bytes=0;
+  for(const ch of Array.from(line)){const n=enc.encode(ch).length;if(bytes+n>75){rows.push(row);row=' '+ch;bytes=1+n;}else{row+=ch;bytes+=n;}}
+  rows.push(row);return rows.join('\r\n');
+}
+function normalizeVCardUrl(raw){
+  let value=String(raw||'').trim();if(!value)return '';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(value))value='https://'+value;
+  try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null;}catch(e){return null;}
+}
 function buildPayload(){
   const t=state.type, d=state.data;
   if(t==='url'){
@@ -1319,6 +1364,25 @@ function buildPayload(){
     const v=d.text||'';
     if(!v.trim()) return {ok:false,silent:true};
     return {ok:true,payload:v};
+  }
+  if(t==='vcard'){
+    const c=d.vcard||{},given=(c.given||'').trim(),family=(c.family||'').trim();
+    if(!given)return {ok:false,silent:true};
+    const phone=(c.phone||'').trim(),email=(c.email||'').trim(),rawUrl=(c.url||'').trim();
+    if(phone&&(!/^[+0-9().\-\s]{5,30}$/.test(phone)||phone.replace(/\D/g,'').length<5))
+      return {ok:false,err:'تحقّق من رقم الهاتف؛ استخدم الأرقام والمسافات وعلامات + ( ) - فقط',field:'vcard',input:'vcardPhone'};
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return {ok:false,err:'أدخل بريداً إلكترونياً صحيحاً',field:'vcard',input:'vcardEmail'};
+    const url=normalizeVCardUrl(rawUrl);
+    if(rawUrl&&!url)return {ok:false,err:'أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://',field:'vcard',input:'vcardUrl'};
+    const lines=['BEGIN:VCARD','VERSION:3.0','N:'+vcardEsc(family)+';'+vcardEsc(given)+';;;','FN:'+vcardEsc([given,family].filter(Boolean).join(' '))];
+    if(c.org?.trim())lines.push('ORG:'+vcardEsc(c.org.trim()));
+    if(c.title?.trim())lines.push('TITLE:'+vcardEsc(c.title.trim()));
+    if(phone)lines.push('TEL;TYPE=CELL,VOICE:'+vcardEsc(phone));
+    if(email)lines.push('EMAIL;TYPE=INTERNET:'+vcardEsc(email));
+    if(url)lines.push('URL:'+vcardEsc(url));
+    lines.push('END:VCARD');
+    return {ok:true,payload:lines.map(foldVCardLine).join('\r\n')};
   }
   // wifi
   const w=d.wifi, ssid=(w.ssid||'').trim();
@@ -1434,13 +1498,13 @@ function buildSVG(qr,st,logoDataUrl,logoImg,px){
 /* ================= RENDER PIPELINE ================= */
 const effEcc=()=>state.logo.img?'H':state.style.ecc;
 function scheduleRender(){clearTimeout(renderTimer);renderTimer=setTimeout(renderNow,90);}
-function setFieldErr(field,msg){
-  const map={url:['urlInput','urlErr'],wa:['waPhone','waErr'],wifi:['wifiPass','wifiErr']};
+function setFieldErr(field,msg,target){
+  const map={url:['urlInput','urlErr'],wa:['waPhone','waErr'],wifi:['wifiPass','wifiErr'],vcard:[target||'vcardGiven','vcardErr']};
   Object.keys(map).forEach(k=>{
     const [inp,err]=map[k], on=(k===field&&msg);
-    $('#'+inp).classList.toggle('err',!!on);
-    const e=$('#'+err); e.hidden=!on;
-    if(on) e.innerHTML=icon('warn')+'<span>'+esc(msg)+'</span>';
+    const input=$('#'+inp);if(input){input.classList.toggle('err',!!on);if(on)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');}
+    const e=$('#'+err);e.hidden=!on;
+    if(on)e.innerHTML=icon('warn')+'<span>'+esc(msg)+'</span>';
   });
 }
 function showOverlay(which,msg,isErr){
@@ -1459,7 +1523,7 @@ function setExportsEnabled(on){
 }
 function renderNow(){
   const built=buildPayload();
-  setFieldErr(built.field,built.err);
+  setFieldErr(built.field,built.err,built.input);
   const frame=$('#previewFrame'), canvas=$('#qrCanvas');
   frame.classList.toggle('checker',state.style.transparent);
   if(!libReady){showOverlay('load');setExportsEnabled(false);$('#payloadBar').hidden=true;$('#qrMeta').textContent='جارٍ تحميل المحرّك…';return;}
@@ -1566,6 +1630,7 @@ function autoTitle(type,payload,data){
     if(type==='url')return new URL(payload).hostname.replace(/^www\./,'');
     if(type==='whatsapp')return 'واتساب · +'+data.wa.cc+(data.wa.phone||'').replace(/\D/g,'').replace(/^0+/,'');
     if(type==='wifi')return 'شبكة '+data.wifi.ssid;
+    if(type==='vcard'){const c=data.vcard||{};return [c.given,c.family].filter(Boolean).join(' ')||'جهة اتصال';}
     return payload.split('\n')[0].slice(0,30)+(payload.length>30?'…':'');
   }catch(e){return payload.slice(0,30);}
 }
@@ -1620,7 +1685,7 @@ function renderHistory(){
   const grid=$('#historyGrid'),empty=$('#historyEmpty');
   $('#historyCount').textContent=fmtAr(history.length);
   $('#btnClearHistory').disabled=!history.length;
-  const counts={all:history.length,url:0,whatsapp:0,text:0,wifi:0};
+  const counts={all:history.length,url:0,whatsapp:0,text:0,wifi:0,vcard:0};
   history.forEach(r=>counts[r.type]=(counts[r.type]||0)+1);
   $$('#historyChips .h-chip').forEach(ch=>{
     ch.classList.toggle('on',ch.dataset.filter===historyState.filter);
@@ -1663,7 +1728,10 @@ function loadLogoFrom(dataUrl,name,cb){
 }
 function restoreRecord(rec){
   state.type=rec.type;
-  state.data=JSON.parse(JSON.stringify(rec.data));
+  const saved=JSON.parse(JSON.stringify(rec.data||{}));
+  state.data={...state.data,...saved,
+    wa:{...state.data.wa,...(saved.wa||{})},wifi:{...state.data.wifi,...(saved.wifi||{})},
+    vcard:{...state.data.vcard,...(saved.vcard||{})}};
   state.style={...DEFAULT_STYLE,...rec.style};
   state.logo.size=rec.logo?rec.logo.size:.24;
   state.logo.pad=rec.logo?rec.logo.pad:true;
@@ -1748,7 +1816,7 @@ function syncColorRow(key){
 function updateTabs(){
   const btns=$$('#tabsWrap [role=tab]');
   btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.type===state.type?'true':'false'));
-  ['url','whatsapp','text','wifi'].forEach(t=>{$('#form-'+t).hidden=t!==state.type;});
+  ['url','whatsapp','text','wifi','vcard'].forEach(t=>{$('#form-'+t).hidden=t!==state.type;});
   const act=btns.find(b=>b.dataset.type===state.type);
   const ind=$('#tabInd');
   if(act){ind.style.left=act.offsetLeft+'px';ind.style.width=act.offsetWidth+'px';}
@@ -1781,6 +1849,10 @@ function syncAllInputs(){
   $('#wifiEnc').value=state.data.wifi.enc;
   $('#wifiHidden').checked=!!state.data.wifi.hidden;
   $('#wifiPassField').classList.toggle('disabled-look',state.data.wifi.enc==='nopass');
+  const vc=state.data.vcard||{};
+  $('#vcardGiven').value=vc.given||'';$('#vcardFamily').value=vc.family||'';
+  $('#vcardOrg').value=vc.org||'';$('#vcardTitle').value=vc.title||'';
+  $('#vcardPhone').value=vc.phone||'';$('#vcardEmail').value=vc.email||'';$('#vcardUrl').value=vc.url||'';
   const st=state.style;
   syncColorRow('fg');syncColorRow('bg');syncColorRow('fg2');
   $('#gradToggle').checked=st.grad;
@@ -1803,7 +1875,7 @@ function syncAllInputs(){
 function setType(t,focus){
   state.type=t;updateTabs();renderNow();
   if(focus){
-    const first={url:'#urlInput',whatsapp:'#waPhone',text:'#textInput',wifi:'#wifiSSID'}[t];
+    const first={url:'#urlInput',whatsapp:'#waPhone',text:'#textInput',wifi:'#wifiSSID',vcard:'#vcardGiven'}[t];
     setTimeout(()=>$(first).focus({preventScroll:true}),60);
   }
 }
@@ -1957,6 +2029,9 @@ function bindUI(){
   $('#wifiPass').addEventListener('input',e=>{state.data.wifi.pass=e.target.value;scheduleRender();});
   $('#wifiEnc').addEventListener('change',e=>{state.data.wifi.enc=e.target.value;$('#wifiPassField').classList.toggle('disabled-look',e.target.value==='nopass');renderNow();});
   $('#wifiHidden').addEventListener('change',e=>{state.data.wifi.hidden=e.target.checked;renderNow();});
+  [['vcardGiven','given'],['vcardFamily','family'],['vcardOrg','org'],['vcardTitle','title'],['vcardPhone','phone'],['vcardEmail','email'],['vcardUrl','url']].forEach(([id,key])=>{
+    $('#'+id).addEventListener('input',e=>{state.data.vcard[key]=e.target.value;scheduleRender();});
+  });
   $('#passToggle').addEventListener('click',()=>{
     const inp=$('#wifiPass'),show=inp.type==='password';
     inp.type=show?'text':'password';
