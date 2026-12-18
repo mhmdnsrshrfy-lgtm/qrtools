@@ -61,6 +61,7 @@ h1,h2,h3,h4{font-family:var(--fd);line-height:1.35;text-wrap:balance}
 .t-text{--tc:var(--violet);--tcs:var(--violet-s)}
 .t-wifi{--tc:var(--cyan);--tcs:var(--cyan-s)}
 .t-vcard{--tc:#A34E16;--tcs:#FFF0E4}
+.t-sms{--tc:#16803C;--tcs:#E8F6EC}.t-location{--tc:#DB2777;--tcs:#FCE7F3}.t-email{--tc:#D97706;--tcs:#FCF1E2}.t-event{--tc:#7C3AED;--tcs:#F1EBFD}
 /* ============ 2. BUTTONS / INPUTS ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14.5px;
   padding:11px 20px;border-radius:12px;transition:transform .18s var(--ease),box-shadow .25s,background .25s,filter .2s;
@@ -240,15 +241,14 @@ input[type=color]::-moz-color-swatch{border:none;border-radius:7px}
 .card-title small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:500;font-family:var(--fb)}
 .head-actions{display:flex;gap:7px}
 /* التبويبات */
-.tabs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--mint-2);border:1px solid var(--line);
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--mint-2);border:1px solid var(--line);
   border-radius:14px;padding:4px;margin-bottom:20px}
-#tabInd{position:absolute;top:4px;bottom:4px;border-radius:10px;background:linear-gradient(135deg,var(--emerald-2),var(--emerald));
-  box-shadow:0 4px 12px -4px rgba(24,106,91,.5);transition:left .35s var(--ease),width .35s var(--ease)}
+#tabInd{display:none}
 .tabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 3px;
   font-size:12.5px;font-weight:700;color:var(--ink-2);border-radius:10px;transition:color .25s}
 .tabs button svg{width:16px;height:16px;color:var(--tc)}
 .tabs button:hover{color:var(--emerald)}
-.tabs button[aria-selected="true"]{color:#fff}
+.tabs button[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,var(--emerald-2),var(--emerald));box-shadow:0 4px 12px -4px rgba(24,106,91,.5)}
 .tabs button[aria-selected="true"] svg{color:#fff}
 .type-form{animation:fadeUp .35s var(--ease)}
 .form-title{font-size:13px;font-weight:700;color:var(--emerald);margin-bottom:12px;display:flex;align-items:center;gap:7px}
@@ -556,12 +556,13 @@ footer{background:#062722;border-top:3px solid #176553}
 #mobileBar{background:rgba(249,250,244,.97);border-color:#D8E2D8}
 @media(max-width:920px){.hero{padding-top:calc(var(--nav-h) + 30px);padding-bottom:44px}}
 @media(max-width:640px){.section{padding-block:54px}.hero{padding-bottom:40px}.hero h1{font-size:clamp(2.05rem,10vw,3rem)}.hero-stats{gap:16px}.hero-stats div b{font-size:21px}}
-.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .t-vcard{--tc:#A34E16;--tcs:#FFF0E4}
 :focus-visible{outline:3px solid #D9F36A;outline-offset:3px}
 .hero-cap{color:#C7D9CE}
 #navProgress{background:linear-gradient(to left,#D9F36A,#9FCFAD,#56A78D)}
 #mobileMenu .btn-primary{color:#12352D}
+.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-actions{display:flex;gap:8px;flex-wrap:wrap}.tool-grid .tpl{display:flex;flex-direction:column;align-items:flex-start}.tool-grid .hint{margin-top:10px}.contrast-box{padding:12px 14px;border-radius:12px;background:var(--mint-2);border:1px solid var(--line);font-size:13px;font-weight:700;margin:4px 0 14px}.scan-result{width:100%;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.scan-result pre{white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto;direction:auto;font:12px/1.6 ui-monospace,monospace;margin:8px 0}.scan-result .tool-actions{margin-top:8px}#scanVideo{width:100%;max-height:260px;object-fit:contain;background:#102D28;border-radius:12px;margin-top:12px}.tool-grid .field{width:100%}@media(max-width:900px){.tool-grid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.tool-grid{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:11.5px;padding:9px 2px;gap:3px}.tabs button svg{width:14px;height:14px}}
 </style>
 </head>
 <body>
@@ -577,6 +578,7 @@ footer{background:#062722;border-top:3px solid #176553}
     </a>
     <div class="nav-links">
       <a href="#generator" data-navlink="generator">المولّد</a>
+      <a href="#qr-tools" data-navlink="qr-tools">أدوات QR</a>
       <a href="#templates" data-navlink="templates">القوالب</a>
       <a href="#history" data-navlink="history">السجل</a>
       <a href="#features" data-navlink="features">المميزات</a>
@@ -594,6 +596,7 @@ footer{background:#062722;border-top:3px solid #176553}
   <div id="navProgress" aria-hidden="true"></div>
   <div id="mobileMenu">
     <a href="#generator" data-navlink="generator">المولّد</a>
+    <a href="#qr-tools" data-navlink="qr-tools">أدوات QR</a>
     <a href="#templates" data-navlink="templates">القوالب الجاهزة</a>
     <a href="#history" data-navlink="history">رموزي المحفوظة</a>
     <a href="#features" data-navlink="features">المميزات</a>
@@ -626,7 +629,7 @@ footer{background:#062722;border-top:3px solid #176553}
         <a class="btn btn-ghost" href="#templates">استكشف القوالب</a>
       </div>
       <div class="hero-stats reveal" style="--d:5">
-        <div><b>٥</b><span>أنواع بيانات</span></div>
+        <div><b>٩</b><span>أنواع بيانات</span></div>
         <div><b>٣ × ٣</b><span>أنماط نقاط وعيون</span></div>
         <div><b>2048<small>px</small></b><span>دقة التصدير</span></div>
       </div>
@@ -684,6 +687,10 @@ footer{background:#062722;border-top:3px solid #176553}
           <button role="tab" data-type="vcard" class="t-vcard" aria-selected="false" aria-controls="form-vcard" aria-label="بطاقة جهة اتصال" title="بطاقة جهة اتصال">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.8 2-2.7 3.2-2.7s2.5.9 3.2 2.7M15 9h3M15 13h3M15 16h3"/></svg>جهة
           </button>
+          <button role="tab" data-type="sms" class="t-sms" aria-selected="false" aria-controls="form-sms" title="رسالة SMS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4.1-1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 12h8M8 9h5"/></svg>SMS</button>
+          <button role="tab" data-type="location" class="t-location" aria-selected="false" aria-controls="form-location" title="موقع على الخريطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>الموقع</button>
+          <button role="tab" data-type="email" class="t-email" aria-selected="false" aria-controls="form-email" title="بريد إلكتروني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>البريد</button>
+          <button role="tab" data-type="event" class="t-event" aria-selected="false" aria-controls="form-event" title="موعد تقويم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg>تقويم</button>
         </div>
 
         <!-- رابط -->
@@ -743,8 +750,43 @@ footer{background:#062722;border-top:3px solid #176553}
             <div class="field"><label for="vcardEmail">البريد الإلكتروني</label><input class="inp" id="vcardEmail" type="email" inputmode="email" dir="ltr" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
           </div>
           <div class="field"><label for="vcardUrl">الموقع الإلكتروني</label><input class="inp" id="vcardUrl" type="url" inputmode="url" dir="ltr" maxlength="300" autocomplete="url" placeholder="https://example.com"></div>
-          <p class="hint">الاسم الأول مطلوب؛ بقية الحقول اختيارية. تُنشأ البطاقة داخل متصفحك ولا تُرفع بياناتها إلى خادم.</p>
+          <p class="hint">الاسم الأول مطلوب؛ بقية الحقول اختيارية. رقم الهاتف، إن أُدخل، يجب أن يكون سعودياً (05xxxxxxxx أو +9665xxxxxxxx، ويدعم أرقام الهاتف الثابت السعودية).</p>
           <p class="field-err" id="vcardErr" role="alert" hidden></p>
+        </div>
+
+        <!-- رسالة SMS -->
+        <div class="type-form" id="form-sms" hidden>
+          <div class="form-title">رسالة نصية جاهزة للإرسال</div>
+          <div class="field"><label for="smsPhone">رقم المستلم</label><div class="phone-grid"><select class="inp" id="smsCC" aria-label="مفتاح الدولة لرسالة SMS"></select><input class="inp" id="smsPhone" type="tel" inputmode="tel" dir="ltr" maxlength="24" placeholder="5X XXX XXXX" autocomplete="tel"></div><p class="field-err" id="smsErr" role="alert" hidden></p></div>
+          <div class="field"><label for="smsMsg">نص الرسالة (اختياري)</label><textarea class="inp" id="smsMsg" maxlength="500" rows="3" placeholder="اكتب الرسالة التي ستظهر في تطبيق الرسائل"></textarea></div>
+          <p class="hint">يفتح تطبيق الرسائل مع الرقم والنص جاهزين؛ لا تُرسل الرسالة تلقائياً.</p>
+        </div>
+
+        <!-- موقع الخرائط -->
+        <div class="type-form" id="form-location" hidden>
+          <div class="form-title">أنشئ رابطاً يفتح موقعاً على الخريطة</div>
+          <div class="grid-2"><div class="field"><label for="locLat">خط العرض</label><input class="inp" id="locLat" type="number" inputmode="decimal" min="-90" max="90" step="any" dir="ltr" placeholder="24.7136"></div><div class="field"><label for="locLon">خط الطول</label><input class="inp" id="locLon" type="number" inputmode="decimal" min="-180" max="180" step="any" dir="ltr" placeholder="46.6753"></div></div>
+          <div class="field"><label for="locLabel">اسم المكان (اختياري)</label><input class="inp" id="locLabel" maxlength="100" placeholder="الرياض"></div><p class="field-err" id="locationErr" role="alert" hidden></p>
+          <p class="hint">أدخل إحداثيات GPS صحيحة؛ عند المسح يفتح رابط خرائط Google للموقع.</p>
+        </div>
+
+        <!-- البريد الإلكتروني -->
+        <div class="type-form" id="form-email" hidden>
+          <div class="form-title">رسالة بريد إلكتروني مُعدّة مسبقاً</div>
+          <div class="field"><label for="emailTo">إلى</label><input class="inp" id="emailTo" type="email" inputmode="email" dir="ltr" maxlength="254" placeholder="name@example.com" autocomplete="email"><p class="field-err" id="emailErr" role="alert" hidden></p></div>
+          <div class="field"><label for="emailSubject">الموضوع (اختياري)</label><input class="inp" id="emailSubject" maxlength="160" placeholder="موضوع الرسالة"></div>
+          <div class="field"><label for="emailBody">نص الرسالة (اختياري)</label><textarea class="inp" id="emailBody" maxlength="1000" rows="3" placeholder="اكتب رسالتك هنا"></textarea></div>
+          <p class="hint">يفتح تطبيق البريد الافتراضي، ويمكن للمستلم مراجعة الرسالة قبل إرسالها.</p>
+        </div>
+
+        <!-- التقويم -->
+        <div class="type-form" id="form-event" hidden>
+          <div class="form-title">موعد بصيغة iCalendar (VEVENT)</div>
+          <div class="field"><label for="eventTitle">عنوان الموعد</label><input class="inp" id="eventTitle" maxlength="120" placeholder="اجتماع الفريق"></div>
+          <div class="grid-2"><div class="field"><label for="eventStart">البداية</label><input class="inp" id="eventStart" type="datetime-local"></div><div class="field"><label for="eventEnd">النهاية</label><input class="inp" id="eventEnd" type="datetime-local"></div></div>
+          <div class="field"><label for="eventLocation">المكان (اختياري)</label><input class="inp" id="eventLocation" maxlength="160" placeholder="المقر الرئيسي"></div>
+          <div class="field"><label for="eventDesc">الوصف (اختياري)</label><textarea class="inp" id="eventDesc" maxlength="500" rows="2" placeholder="تفاصيل الموعد"></textarea></div>
+          <p class="field-err" id="eventErr" role="alert" hidden></p><p class="hint">تُحفظ أوقات البداية والنهاية بصيغة UTC داخل بطاقة التقويم؛ تأكد من توافق تطبيق المسح مع استيراد أحداث iCalendar.</p>
         </div>
 
         <!-- واي فاي -->
@@ -973,6 +1015,31 @@ footer{background:#062722;border-top:3px solid #176553}
   </div>
 </section>
 
+<!-- ===== QR TOOLBOX ===== -->
+<section class="section section-tint" id="qr-tools">
+  <div class="container">
+    <div class="sec-head reveal"><span class="eyebrow">أدوات إضافية</span><h2>افحص رموزك وأنشئها دفعة واحدة</h2><p class="lead">القراءة والتحقق والاستيراد تتم محلياً في متصفحك. قد يحمّل المتصفح مكتبات مفتوحة المصدر عند استخدام هذه الأدوات.</p></div>
+    <div class="tpl-grid tool-grid">
+      <article class="tpl reveal" id="batchTool"><div class="tpl-top"><span class="tpl-ic">▤</span><h3>توليد جماعي من CSV</h3></div><p>ارفع ملفاً يحتوي عمودين باسم <b>name,payload</b>، ثم نزّل كل الرموز كصور PNG داخل ملف ZIP واحد.</p>
+        <div class="field"><label for="batchFile">ملف CSV (حتى 100 رمز)</label><input class="inp" id="batchFile" type="file" accept=".csv,text/csv"></div>
+        <div class="tool-actions"><button class="btn btn-soft btn-sm" id="batchSample">تنزيل نموذج CSV</button><button class="btn btn-primary btn-sm" id="batchRun" disabled>إنشاء ZIP</button></div>
+        <p class="hint" id="batchStatus" aria-live="polite">صيغة UTF‑8؛ الأعمدة المطلوبة: name,payload.</p>
+      </article>
+      <article class="tpl reveal" id="scanTool"><div class="tpl-top"><span class="tpl-ic">▦</span><h3>قارئ وفاحص QR</h3></div><p>اقرأ رمزاً من صورة أو من الكاميرا، أو اختبر الرمز الحالي بعد تصغيره لمحاكاة القراءة والطباعة.</p>
+        <div class="tool-actions"><button class="btn btn-soft btn-sm" id="scanCurrent">فحص الرمز الحالي</button><button class="btn btn-ghost btn-sm" id="scanCamera">تشغيل الكاميرا</button><button class="btn btn-ghost btn-sm" id="scanStop" disabled>إيقاف الكاميرا</button></div>
+        <div class="field" style="margin-top:12px"><label for="scanFile">أو اختر صورة رمز</label><input class="inp" id="scanFile" type="file" accept="image/*"></div>
+        <video id="scanVideo" playsinline muted hidden></video><canvas id="scanCanvas" hidden></canvas>
+        <p class="hint" id="scanStatus" aria-live="polite">لا تُرفع الصور أو لقطات الكاميرا؛ المعالجة محلية.</p>
+        <div class="scan-result" id="scanResult" hidden><strong>محتوى الرمز</strong><pre id="scanText" dir="auto"></pre><div class="tool-actions"><button class="btn btn-soft btn-sm" id="scanCopy">نسخ المحتوى</button></div></div>
+      </article>
+      <article class="tpl reveal" id="qualityTool"><div class="tpl-top"><span class="tpl-ic">✓</span><h3>فحص التباين وقابلية المسح</h3></div><p>يعرض المولّد نسبة التباين الفعلية وينبه عند الألوان الفاتحة أو المتعاكسة أو البيانات الكثيفة. شغّل اختبار فك الرمز قبل الطباعة.</p>
+        <div class="contrast-box" id="contrastReport" aria-live="polite">أنشئ رمزاً صالحاً لبدء الفحص.</div>
+        <button class="btn btn-primary btn-sm" id="qualityCheck">اختبار قابلية المسح</button>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== TEMPLATES ===== -->
 <section class="section section-tint" id="templates">
   <div class="container">
@@ -1026,6 +1093,10 @@ footer{background:#062722;border-top:3px solid #176553}
         <button class="h-chip" data-filter="text">نصوص <small>0</small></button>
         <button class="h-chip" data-filter="wifi">واي فاي <small>0</small></button>
         <button class="h-chip" data-filter="vcard">جهات اتصال <small>0</small></button>
+        <button class="h-chip" data-filter="sms">SMS <small>0</small></button>
+        <button class="h-chip" data-filter="location">مواقع <small>0</small></button>
+        <button class="h-chip" data-filter="email">بريد <small>0</small></button>
+        <button class="h-chip" data-filter="event">تقويم <small>0</small></button>
       </div>
       <select class="inp" id="historySort" aria-label="ترتيب السجل">
         <option value="new">الأحدث أولاً</option>
@@ -1090,12 +1161,12 @@ footer{background:#062722;border-top:3px solid #176553}
 
 <section class="section section-tint" id="roadmap">
   <div class="container">
-    <div class="sec-head reveal"><span class="eyebrow">أفكار للتطوير</span><h2>ما الذي يمكن أن نضيفه لاحقاً؟</h2><p class="lead">اقتراحات قابلة للدراسة لتوسيع الأداة — هذه ليست ميزات متاحة حالياً.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow">أفكار للتطوير</span><h2>ميزات أُضيفت بناءً على اقتراحاتكم</h2><p class="lead">أصبحت هذه الأدوات متاحة الآن داخل المولّد، مع معالجة محلية للبيانات في متصفحك.</p></div>
     <div class="feat-grid">
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#2563EB;--tcs:#EAF0FE">▦</span><h3>رموز SMS والخرائط</h3><p>إنشاء رسالة نصية جاهزة أو رابط موقع جغرافي يفتح مباشرةً في تطبيق الخرائط.</p></article>
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#D97706;--tcs:#FCF1E2">✉</span><h3>رموز البريد والتقويم</h3><p>تجهيز رسالة بريد إلكتروني أو موعد تقويم بمسح واحد، مع حقول واضحة وسهلة التعبئة.</p></article>
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#7C3AED;--tcs:#F1EBFD">▤</span><h3>توليد جماعي</h3><p>استيراد قائمة من ملف CSV وإنشاء مجموعة رموز متناسقة قابلة للتنزيل دفعة واحدة.</p></article>
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#128C7E;--tcs:#E4F3F0">▧</span><h3>فحص الرمز قبل الطباعة</h3><p>أداة قراءة تجريبية وتنبيه أوضح إلى التباين وقابلية المسح قبل استخدام التصميم على المطبوعات.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#2563EB;--tcs:#EAF0FE">▦</span><h3>SMS والموقع الجغرافي</h3><p>أنشئ رسالة SMS جاهزة أو رابط خرائط GPS من الإحداثيات. اختر نوع الرمز في المولّد.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#D97706;--tcs:#FCF1E2">✉</span><h3>البريد الإلكتروني والتقويم</h3><p>جهّز رسالة mailto أو بطاقة موعد iCalendar (VEVENT) قابلة للاستيراد في التطبيقات المتوافقة.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#7C3AED;--tcs:#F1EBFD">▤</span><h3>توليد جماعي</h3><p>استورد CSV وأنشئ حتى 100 صورة QR متناسقة في ملف ZIP واحد، دون رفع الملف.</p></article>
+      <article class="feat reveal"><span class="tpl-ic" style="--tc:#128C7E;--tcs:#E4F3F0">▧</span><h3>الفحص قبل الطباعة</h3><p>اختبر فك الرمز الحالي أو اقرأ صورة بالكاميرا/الملف، مع نسبة تباين وتنبيهات قابلة للتنفيذ.</p></article>
     </div>
   </div>
 </section>
@@ -1114,7 +1185,7 @@ footer{background:#062722;border-top:3px solid #176553}
       </div>
       <div class="faq-item reveal" style="--d:1">
         <button class="faq-q" aria-expanded="false">كيف أشارك بيانات جهة اتصال؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="faq-a"><div><p>اختر «جهة اتصال»، وأدخل الاسم الأول وأي بيانات أخرى تريد مشاركتها، ثم نزّل الرمز. عند مسحه بهاتف متوافق يظهر خيار إضافة البطاقة إلى دفتر جهات الاتصال. البيانات المكتوبة في البطاقة ستكون مرئية لمن يمسح الرمز.</p></div></div>
+        <div class="faq-a"><div><p>اختر «جهة اتصال»، وأدخل الاسم الأول وأي بيانات أخرى تريد مشاركتها، ثم نزّل الرمز. يقبل حقل الهاتف أرقام السعودية فقط؛ وتكون البطاقة مرئية لمن يمسح الرمز. تتوفر أيضاً أنواع SMS والموقع والبريد والتقويم، وأدوات CSV والماسح وفحص الطباعة.</p></div></div>
       </div>
       <div class="faq-item reveal" style="--d:1">
         <button class="faq-q" aria-expanded="false">هل تنتهي صلاحية الرموز المولّدة؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1172,6 +1243,7 @@ footer{background:#062722;border-top:3px solid #176553}
         <button data-gotype="text">📝 نص حر</button>
         <button data-gotype="wifi">📶 شبكة واي فاي</button>
         <button data-gotype="vcard">👤 بطاقة جهة اتصال</button>
+        <button data-gotype="sms">SMS</button><button data-gotype="location">موقع</button><button data-gotype="email">بريد</button><button data-gotype="event">تقويم</button>
       </div>
     </div>
   </div>
@@ -1251,6 +1323,10 @@ const IC={
   text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
   wifi:'<path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor" stroke="none"/>',
   contact:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.7-1.8 2-2.7 3.2-2.7s2.5.9 3.2 2.7M15 9h3M15 13h3M15 16h3"/>',
+  sms:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4.1-1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 12h8M8 9h5"/>',
+  location:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+  email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  event:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/>',
   restore:'<path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
   download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
   trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
@@ -1263,7 +1339,11 @@ const TYPES={
   whatsapp:{label:'واتساب',icon:'whatsapp',cls:'t-whatsapp'},
   text:{label:'نص',icon:'text',cls:'t-text'},
   wifi:{label:'واي فاي',icon:'wifi',cls:'t-wifi'},
-  vcard:{label:'جهة اتصال',icon:'contact',cls:'t-vcard'}
+  vcard:{label:'جهة اتصال',icon:'contact',cls:'t-vcard'},
+  sms:{label:'SMS',icon:'sms',cls:'t-sms'},
+  location:{label:'موقع',icon:'location',cls:'t-location'},
+  email:{label:'بريد',icon:'email',cls:'t-email'},
+  event:{label:'تقويم',icon:'event',cls:'t-event'}
 };
 const ECC_PCT={L:'7',M:'15',Q:'25',H:'30'};
 const FG_PRESETS=['#186A5B','#0F3D33','#111827','#1D4ED8','#7C3AED','#B91C1C','#0E7490','#9A3412'];
@@ -1280,7 +1360,7 @@ const STORE_KEY='nd_qr_history_v1', SEED_KEY='nd_qr_seeded_v1';
 const DEFAULT_STYLE={fg:'#186A5B',bg:'#FFFFFF',transparent:false,grad:false,fg2:'#0E7490',angle:135,dots:'rounded',eyes:'rounded',margin:4,ecc:'Q'};
 const state={
   type:'url',
-  data:{url:'https://nasr.digital',wa:{cc:'966',phone:'',msg:'مرحباً! 👋'},text:'',wifi:{ssid:'',pass:'',enc:'WPA',hidden:false},vcard:{given:'',family:'',org:'',title:'',phone:'',email:'',url:''}},
+  data:{url:'https://nasr.digital',wa:{cc:'966',phone:'',msg:'مرحباً! 👋'},text:'',wifi:{ssid:'',pass:'',enc:'WPA',hidden:false},vcard:{given:'',family:'',org:'',title:'',phone:'',email:'',url:''},sms:{cc:'966',phone:'',msg:''},location:{lat:'',lon:'',label:''},email:{to:'',subject:'',body:''},event:{title:'',start:'',end:'',location:'',description:''}},
   style:{...DEFAULT_STYLE},
   logo:{img:null,dataUrl:null,name:'',size:.24,pad:true},
   exportSize:1024
@@ -1298,6 +1378,9 @@ const LIB_URLS=[
   'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.js',
   'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'
 ];
+const JSQR_URLS=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
+const JSZIP_URLS=['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'];
+function loadGlobal(name,urls){if(window[name])return Promise.resolve(window[name]);return new Promise((resolve,reject)=>{let i=0;const next=()=>{if(window[name])return resolve(window[name]);if(i>=urls.length)return reject(new Error(name+' unavailable'));const sc=document.createElement('script');sc.src=urls[i++];sc.async=true;sc.onload=()=>window[name]?resolve(window[name]):next();sc.onerror=()=>{sc.remove();next();};document.head.appendChild(sc);};next();});}
 function detectLib(){
   if(window.QRCode && typeof window.QRCode.create==='function'){libMode='node';return true;}
   if(typeof window.qrcode==='function'){libMode='kazu';return true;}
@@ -1333,6 +1416,22 @@ function getQR(payload,ecc){
 /* ================= PAYLOAD ================= */
 const wifiEsc=s=>String(s).replace(/([\\;,:"])/g,'\\$1');
 const vcardEsc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+function normalizeSaudiPhone(raw){
+  const value=String(raw||'').trim();if(!value)return '';
+  if(!/^\+?[0-9().\-\s]+$/.test(value))return null;
+  const d=value.replace(/\D/g,'');if(value.startsWith('+')&&!d.startsWith('966'))return null;let national='';
+  if(d.startsWith('00966'))national=d.slice(5);
+  else if(d.startsWith('966'))national=d.slice(3);
+  else if(d.startsWith('0'))national=d.slice(1);
+  else national=d;
+  if(!/^\d{9}$/.test(national))return null;
+  const mobile=/^5\d{8}$/.test(national);
+  const landline=/^1[1-467]\d{7}$/.test(national);
+  return mobile||landline?'+966'+national:null;
+}
+const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+function icsDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?null:d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
+function validEmail(value){return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(value||''));}
 function foldVCardLine(line){
   const rows=[];let row='',bytes=0;
   for(const ch of Array.from(line)){const n=enc.encode(ch).length;if(bytes+n>75){rows.push(row);row=' '+ch;bytes=1+n;}else{row+=ch;bytes+=n;}}
@@ -1369,19 +1468,40 @@ function buildPayload(){
     const c=d.vcard||{},given=(c.given||'').trim(),family=(c.family||'').trim();
     if(!given)return {ok:false,silent:true};
     const phone=(c.phone||'').trim(),email=(c.email||'').trim(),rawUrl=(c.url||'').trim();
-    if(phone&&(!/^[+0-9().\-\s]{5,30}$/.test(phone)||phone.replace(/\D/g,'').length<5))
-      return {ok:false,err:'تحقّق من رقم الهاتف؛ استخدم الأرقام والمسافات وعلامات + ( ) - فقط',field:'vcard',input:'vcardPhone'};
-    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    const saudiPhone=phone?normalizeSaudiPhone(phone):'';
+    if(phone&&!saudiPhone)return {ok:false,err:'أدخل رقماً سعودياً صالحاً فقط، مثل 05XXXXXXXX أو +9665XXXXXXXX (وتُقبل أرقام الهاتف الثابت السعودية)',field:'vcard',input:'vcardPhone'};
+    if(email&&!validEmail(email))
       return {ok:false,err:'أدخل بريداً إلكترونياً صحيحاً',field:'vcard',input:'vcardEmail'};
     const url=normalizeVCardUrl(rawUrl);
     if(rawUrl&&!url)return {ok:false,err:'أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://',field:'vcard',input:'vcardUrl'};
     const lines=['BEGIN:VCARD','VERSION:3.0','N:'+vcardEsc(family)+';'+vcardEsc(given)+';;;','FN:'+vcardEsc([given,family].filter(Boolean).join(' '))];
     if(c.org?.trim())lines.push('ORG:'+vcardEsc(c.org.trim()));
     if(c.title?.trim())lines.push('TITLE:'+vcardEsc(c.title.trim()));
-    if(phone)lines.push('TEL;TYPE=CELL,VOICE:'+vcardEsc(phone));
+    if(saudiPhone)lines.push('TEL;TYPE=VOICE:'+vcardEsc(saudiPhone));
     if(email)lines.push('EMAIL;TYPE=INTERNET:'+vcardEsc(email));
     if(url)lines.push('URL:'+vcardEsc(url));
     lines.push('END:VCARD');
+    return {ok:true,payload:lines.map(foldVCardLine).join('\r\n')};
+  }
+  if(t==='sms'){
+    const c=d.sms||{},phone=(c.phone||'').trim();if(!phone)return {ok:false,silent:true};
+    const digits=phone.replace(/\D/g,'').replace(/^0+/,'');if(!/^[+0-9().\-\s]+$/.test(phone)||digits.length<6||digits.length>15)return {ok:false,err:'تحقّق من رقم المستلم',field:'sms',input:'smsPhone'};
+    const msg=(c.msg||'').trim();return {ok:true,payload:'sms:+'+encodeURIComponent(c.cc+digits)+(msg?'?body='+encodeURIComponent(msg):'')};
+  }
+  if(t==='location'){
+    const c=d.location||{},lat=String(c.lat||'').trim(),lon=String(c.lon||'').trim();if(!lat&&!lon)return {ok:false,silent:true};
+    const a=Number(lat),b=Number(lon);if(!lat||!lon||!Number.isFinite(a)||!Number.isFinite(b)||a < -90||a > 90||b < -180||b > 180)return {ok:false,err:'أدخل خط عرض بين −90 و90 وخط طول بين −180 و180',field:'location',input:'locLat'};
+    const q=a+','+b+(c.label?.trim()?' ('+c.label.trim()+')':'');return {ok:true,payload:'https://maps.google.com/?q='+encodeURIComponent(q)};
+  }
+  if(t==='email'){
+    const c=d.email||{},to=(c.to||'').trim();if(!to)return {ok:false,silent:true};if(!validEmail(to))return {ok:false,err:'أدخل عنوان بريد إلكتروني صحيحاً',field:'email',input:'emailTo'};
+    const params=[];if(c.subject?.trim())params.push('subject='+encodeURIComponent(c.subject.trim()));if(c.body?.trim())params.push('body='+encodeURIComponent(c.body.trim()));return {ok:true,payload:'mailto:'+to+(params.length?'?'+params.join('&'):'')};
+  }
+  if(t==='event'){
+    const c=d.event||{},title=(c.title||'').trim();if(!title||!c.start||!c.end)return {ok:false,silent:true};
+    const start=icsDate(c.start),end=icsDate(c.end);if(!start||!end||new Date(c.end)<=new Date(c.start))return {ok:false,err:'تحقّق من وقت البداية والنهاية؛ يجب أن تكون النهاية بعد البداية',field:'event',input:'eventEnd'};
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nasr Digital//QR Calendar//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+(c.uid||(c.uid='qr-'+start+'-'+end+'@qrtools.local')),'DTSTAMP:'+(c.dtstamp||(c.dtstamp=icsDate(new Date().toISOString()))),'DTSTART:'+start,'DTEND:'+end,'SUMMARY:'+icsEsc(title)];
+    if(c.location?.trim())lines.push('LOCATION:'+icsEsc(c.location.trim()));if(c.description?.trim())lines.push('DESCRIPTION:'+icsEsc(c.description.trim()));lines.push('END:VEVENT','END:VCALENDAR');
     return {ok:true,payload:lines.map(foldVCardLine).join('\r\n')};
   }
   // wifi
@@ -1499,9 +1619,9 @@ function buildSVG(qr,st,logoDataUrl,logoImg,px){
 const effEcc=()=>state.logo.img?'H':state.style.ecc;
 function scheduleRender(){clearTimeout(renderTimer);renderTimer=setTimeout(renderNow,90);}
 function setFieldErr(field,msg,target){
-  const map={url:['urlInput','urlErr'],wa:['waPhone','waErr'],wifi:['wifiPass','wifiErr'],vcard:[target||'vcardGiven','vcardErr']};
+  const map={url:['urlInput','urlErr'],wa:['waPhone','waErr'],wifi:['wifiPass','wifiErr'],vcard:['vcardGiven','vcardErr'],sms:['smsPhone','smsErr'],location:['locLat','locationErr'],email:['emailTo','emailErr'],event:['eventEnd','eventErr']};
   Object.keys(map).forEach(k=>{
-    const [inp,err]=map[k], on=(k===field&&msg);
+    let [inp,err]=map[k];const on=(k===field&&msg);if(on&&target)inp=target;
     const input=$('#'+inp);if(input){input.classList.toggle('err',!!on);if(on)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');}
     const e=$('#'+err);e.hidden=!on;
     if(on)e.innerHTML=icon('warn')+'<span>'+esc(msg)+'</span>';
@@ -1574,15 +1694,14 @@ function renderChips(bytes){
   const T=TYPES[state.type];
   add('type '+T.cls,icon(T.icon)+T.label);
   add('ok','<span class="dot"></span>جاهز للمسح');
-  const st=state.style, warns=[];
-  if(st.transparent){
-    warns.push(['info','خلفية شفافة — ضع الرمز على سطح فاتح']);
-  }else{
-    const worst=Math.min(ratio(st.fg,st.bg), st.grad?ratio(st.fg2,st.bg):99);
+  const st=state.style, warns=[];let contrast=null;
+  if(st.transparent){warns.push(['info','خلفية شفافة — ضع الرمز على سطح فاتح']);}
+  else{
+    contrast=Math.min(ratio(st.fg,st.bg),st.grad?ratio(st.fg2,st.bg):99);
     const inverted=lum(st.fg)>lum(st.bg);
-    if(worst<3||inverted)
-      warns.push(['warn',(worst<3?'تباين منخفض':'ألوان معكوسة')+' — قد يصعب المسح <button data-invert>عكس الألوان</button>']);
+    if(contrast<4.5||inverted)warns.push(['warn',(inverted?'الألوان معكوسة':contrast<3?'تباين منخفض جداً':'التباين أقل من الموصى به')+' ('+contrast.toFixed(2)+':1) — استخدم لوناً داكناً على خلفية فاتحة <button data-invert>عكس الألوان</button>']);
   }
+  const report=$('#contrastReport');if(report)report.textContent=contrast===null?'خلفية شفافة: تحقّق من التباين فوق سطح الطباعة الفعلي.':'نسبة التباين: '+contrast.toFixed(2)+':1 — '+(contrast>=4.5&&lum(st.fg)<=lum(st.bg)?'جيد مبدئياً؛ اختبر الرمز بعد الطباعة.':'يُنصح بنسبة 4.5:1 أو أعلى، بلون داكن على خلفية فاتحة.');
   if(st.margin<2) warns.push(['warn','هامش صغير — يُنصح بـ ٤ وحدات']);
   if(state.logo.img&&state.logo.size>.28) warns.push(['warn','الشعار كبير — قلّله إلى ٢٨٪ أو أقل']);
   if(bytes>700) warns.push(['info','بيانات كثيفة — اختبر المسح قبل الطباعة']);
@@ -1631,6 +1750,7 @@ function autoTitle(type,payload,data){
     if(type==='whatsapp')return 'واتساب · +'+data.wa.cc+(data.wa.phone||'').replace(/\D/g,'').replace(/^0+/,'');
     if(type==='wifi')return 'شبكة '+data.wifi.ssid;
     if(type==='vcard'){const c=data.vcard||{};return [c.given,c.family].filter(Boolean).join(' ')||'جهة اتصال';}
+    if(type==='sms')return 'رسالة SMS';if(type==='location')return data.location?.label||'موقع جغرافي';if(type==='email')return 'بريد · '+data.email.to;if(type==='event')return 'موعد · '+data.event.title;
     return payload.split('\n')[0].slice(0,30)+(payload.length>30?'…':'');
   }catch(e){return payload.slice(0,30);}
 }
@@ -1685,7 +1805,7 @@ function renderHistory(){
   const grid=$('#historyGrid'),empty=$('#historyEmpty');
   $('#historyCount').textContent=fmtAr(history.length);
   $('#btnClearHistory').disabled=!history.length;
-  const counts={all:history.length,url:0,whatsapp:0,text:0,wifi:0,vcard:0};
+  const counts={all:history.length,url:0,whatsapp:0,text:0,wifi:0,vcard:0,sms:0,location:0,email:0,event:0};
   history.forEach(r=>counts[r.type]=(counts[r.type]||0)+1);
   $$('#historyChips .h-chip').forEach(ch=>{
     ch.classList.toggle('on',ch.dataset.filter===historyState.filter);
@@ -1731,7 +1851,7 @@ function restoreRecord(rec){
   const saved=JSON.parse(JSON.stringify(rec.data||{}));
   state.data={...state.data,...saved,
     wa:{...state.data.wa,...(saved.wa||{})},wifi:{...state.data.wifi,...(saved.wifi||{})},
-    vcard:{...state.data.vcard,...(saved.vcard||{})}};
+    vcard:{...state.data.vcard,...(saved.vcard||{})},sms:{...state.data.sms,...(saved.sms||{})},location:{...state.data.location,...(saved.location||{})},email:{...state.data.email,...(saved.email||{})},event:{...state.data.event,...(saved.event||{})}};
   state.style={...DEFAULT_STYLE,...rec.style};
   state.logo.size=rec.logo?rec.logo.size:.24;
   state.logo.pad=rec.logo?rec.logo.pad:true;
@@ -1816,10 +1936,7 @@ function syncColorRow(key){
 function updateTabs(){
   const btns=$$('#tabsWrap [role=tab]');
   btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.type===state.type?'true':'false'));
-  ['url','whatsapp','text','wifi','vcard'].forEach(t=>{$('#form-'+t).hidden=t!==state.type;});
-  const act=btns.find(b=>b.dataset.type===state.type);
-  const ind=$('#tabInd');
-  if(act){ind.style.left=act.offsetLeft+'px';ind.style.width=act.offsetWidth+'px';}
+  ['url','whatsapp','text','wifi','vcard','sms','location','email','event'].forEach(t=>{$('#form-'+t).hidden=t!==state.type;});
 }
 function updateLogoUI(){
   const has=!!state.logo.dataUrl;
@@ -1853,6 +1970,10 @@ function syncAllInputs(){
   $('#vcardGiven').value=vc.given||'';$('#vcardFamily').value=vc.family||'';
   $('#vcardOrg').value=vc.org||'';$('#vcardTitle').value=vc.title||'';
   $('#vcardPhone').value=vc.phone||'';$('#vcardEmail').value=vc.email||'';$('#vcardUrl').value=vc.url||'';
+  const sm=state.data.sms||{};$('#smsCC').value=sm.cc||'966';$('#smsPhone').value=sm.phone||'';$('#smsMsg').value=sm.msg||'';
+  const lc=state.data.location||{};$('#locLat').value=lc.lat||'';$('#locLon').value=lc.lon||'';$('#locLabel').value=lc.label||'';
+  const em=state.data.email||{};$('#emailTo').value=em.to||'';$('#emailSubject').value=em.subject||'';$('#emailBody').value=em.body||'';
+  const ev=state.data.event||{};$('#eventTitle').value=ev.title||'';$('#eventStart').value=ev.start||'';$('#eventEnd').value=ev.end||'';$('#eventLocation').value=ev.location||'';$('#eventDesc').value=ev.description||'';
   const st=state.style;
   syncColorRow('fg');syncColorRow('bg');syncColorRow('fg2');
   $('#gradToggle').checked=st.grad;
@@ -1875,7 +1996,7 @@ function syncAllInputs(){
 function setType(t,focus){
   state.type=t;updateTabs();renderNow();
   if(focus){
-    const first={url:'#urlInput',whatsapp:'#waPhone',text:'#textInput',wifi:'#wifiSSID',vcard:'#vcardGiven'}[t];
+    const first={url:'#urlInput',whatsapp:'#waPhone',text:'#textInput',wifi:'#wifiSSID',vcard:'#vcardGiven',sms:'#smsPhone',location:'#locLat',email:'#emailTo',event:'#eventTitle'}[t];
     setTimeout(()=>$(first).focus({preventScroll:true}),60);
   }
 }
@@ -1939,6 +2060,71 @@ function removeLogo(){
   updateLogoUI();renderNow();
   toast('أُزيل الشعار','info');
 }
+/* ================= BATCH, QR SCANNER & PRE-FLIGHT ================= */
+let batchRows=[],scanStream=null,scanRaf=0,scanBusy=false;
+function parseCSV(text){
+  const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"')quoted=false;else cell+=ch;}else if(ch==='"'&&cell==='')quoted=true;else if(ch===','){row.push(cell);cell='';}else if(ch==='\n'){row.push(cell.replace(/\r$/,''));if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';}else cell+=ch;}
+  row.push(cell.replace(/\r$/,''));if(row.some(v=>v.trim()))rows.push(row);return rows;
+}
+function safeFilePart(s){return String(s||'qr').normalize('NFKC').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/\s+/g,'-').slice(0,60)||'qr';}
+function fileBlob(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsArrayBuffer(blob);});}
+function canvasBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG conversion failed')),'image/png'));}
+async function prepareBatchFile(file){
+  const status=$('#batchStatus'),btn=$('#batchRun');batchRows=[];btn.disabled=true;
+  if(!file)return;
+  if(file.size>1024*1024){status.textContent='حجم CSV أكبر من 1MB.';return;}
+  try{
+    const rows=parseCSV((await file.text()).replace(/^\uFEFF/,''));if(rows.length<2)throw new Error('أضف صف العناوين وصفاً واحداً على الأقل.');
+    const head=rows[0].map(v=>v.trim().toLowerCase()),ni=head.findIndex(v=>['name','title','label','الاسم','العنوان'].includes(v)),pi=head.findIndex(v=>['payload','data','text','المحتوى','البيانات'].includes(v));
+    if(ni<0||pi<0)throw new Error('يجب أن يحتوي الصف الأول عمودين باسم name وpayload.');
+    const raw=rows.slice(1).filter(r=>r[pi]?.trim());if(!raw.length)throw new Error('لا توجد بيانات في عمود payload.');if(raw.length>100)throw new Error('الحد الأقصى 100 رمز في الملف الواحد.');
+    if(raw.some(r=>r[pi].length>3000))throw new Error('لا يمكن أن يتجاوز محتوى الرمز الواحد 3000 حرف.');
+    batchRows=raw.map((r,i)=>({name:(r[ni]||`QR-${i+1}`).trim()||`QR-${i+1}`,payload:r[pi].trim()}));
+    btn.disabled=false;status.textContent=`تم التحقق من ${fmtAr(batchRows.length)} صفوف. أنشئ ملف ZIP لتنزيل صور PNG.`;
+  }catch(e){status.textContent=e.message||'تعذّر قراءة الملف.';}
+}
+async function createBatchZip(){
+  if(!batchRows.length)return;const btn=$('#batchRun'),status=$('#batchStatus');btn.disabled=true;btn.classList.add('loading');
+  try{
+    const JSZip=await loadGlobal('JSZip',JSZIP_URLS),zip=new JSZip();
+    for(let i=0;i<batchRows.length;i++){
+      const item=batchRows[i],qr=getQR(item.payload,effEcc()),cv=makeCanvas(512,qr,state.style);
+      const blob=await canvasBlob(cv);zip.file(String(i+1).padStart(3,'0')+'-'+safeFilePart(item.name)+'.png',await fileBlob(blob));
+      status.textContent=`جارٍ إنشاء الرمز ${fmtAr(i+1)} من ${fmtAr(batchRows.length)}…`;
+    }
+    const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}});
+    saveBlob(blob,'qr-batch-'+new Date().toISOString().slice(0,10)+'.zip');status.textContent=`اكتمل إنشاء ${fmtAr(batchRows.length)} رمزاً في ملف ZIP.`;toast('تم تنزيل مجموعة رموز QR','ok');
+  }catch(e){status.textContent='تعذّر إنشاء الملف. تحقّق من حجم المحتوى واتصالك ثم أعد المحاولة.';toast('تعذّر إنشاء ملف ZIP','danger');}
+  finally{btn.disabled=false;btn.classList.remove('loading');}
+}
+async function getScanner(){return await loadGlobal('jsQR',JSQR_URLS);}
+function showScanResult(text){$('#scanText').textContent=text;$('#scanResult').hidden=false;$('#scanStatus').textContent='تمت قراءة الرمز بنجاح داخل المتصفح.';}
+function decodeImageData(data,w,h){if(!window.jsQR)return null;return window.jsQR(data,w,h,{inversionAttempts:'attemptBoth'});}
+async function scanCurrentQR(){
+  if(!lastGood){$('#scanStatus').textContent='أنشئ رمزاً صالحاً أولاً.';return;}
+  $('#scanResult').hidden=true;$('#scanStatus').textContent='جارٍ اختبار فك الرمز المصغّر…';
+  try{await getScanner();const source=$('#qrCanvas'),cv=document.createElement('canvas'),size=256;cv.width=cv.height=size;const cx=cv.getContext('2d',{willReadFrequently:true});cx.fillStyle='#fff';cx.fillRect(0,0,size,size);cx.drawImage(source,0,0,size,size);let im=cx.getImageData(0,0,size,size),result=decodeImageData(im.data,size,size);
+    if(!result){im=source.getContext('2d',{willReadFrequently:true}).getImageData(0,0,source.width,source.height);result=decodeImageData(im.data,source.width,source.height);}
+    if(result)showScanResult(result.data);else $('#scanStatus').textContent='لم يتمكن الفاحص من فك الرمز بعد التصغير؛ جرّب لوناً أعلى تبايناً أو إزالة الشعار.';
+  }catch(e){$('#scanStatus').textContent='تعذّر تحميل مكتبة القراءة. تحقّق من الاتصال ثم أعد المحاولة.';}
+}
+async function scanFile(file){if(!file)return;$('#scanStatus').textContent='جارٍ قراءة الصورة محلياً…';$('#scanResult').hidden=true;
+  try{await getScanner();const url=URL.createObjectURL(file),img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight)),cv=$('#scanCanvas');cv.width=Math.max(1,Math.round(img.naturalWidth*scale));cv.height=Math.max(1,Math.round(img.naturalHeight*scale));const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);const im=cx.getImageData(0,0,cv.width,cv.height),result=decodeImageData(im.data,cv.width,cv.height);if(result)showScanResult(result.data);else $('#scanStatus').textContent='لم يُعثر على QR واضح في الصورة. جرّب صورة أوضح وبإضاءة جيدة.';
+  }catch(e){$('#scanStatus').textContent='تعذّرت قراءة الصورة أو صيغة الملف.';}}
+function stopScanCamera(){if(scanRaf)cancelAnimationFrame(scanRaf);scanRaf=0;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}const v=$('#scanVideo');v.pause();v.srcObject=null;v.hidden=true;$('#scanCamera').disabled=false;const stop=$('#scanStop');if(stop)stop.disabled=true;}
+async function startScanCamera(){
+  if(!navigator.mediaDevices?.getUserMedia){$('#scanStatus').textContent='الكاميرا غير متاحة؛ استخدم HTTPS ومتصفحاً يدعم getUserMedia أو اختر صورة.';return;}
+  stopScanCamera();$('#scanStatus').textContent='جارٍ طلب إذن الكاميرا…';
+  try{await getScanner();scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('#scanVideo');v.srcObject=scanStream;v.hidden=false;await v.play();$('#scanCamera').disabled=true;$('#scanStop').disabled=false;$('#scanStatus').textContent='وجّه الكاميرا إلى رمز QR؛ لن تُحفظ الصورة.';const detector='BarcodeDetector'in window?new BarcodeDetector({formats:['qr_code']}):null,cv=$('#scanCanvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+    const tick=async()=>{if(!scanStream)return;if(v.readyState>=2&&!scanBusy){scanBusy=true;try{let text=null;if(detector){const found=await detector.detect(v);if(found.length)text=found[0].rawValue;}else{cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);const im=cx.getImageData(0,0,cv.width,cv.height),found=decodeImageData(im.data,cv.width,cv.height);if(found)text=found.data;}if(text){showScanResult(text);stopScanCamera();scanBusy=false;return;}}catch(e){}scanBusy=false;}scanRaf=requestAnimationFrame(tick);};tick();
+  }catch(e){stopScanCamera();$('#scanStatus').textContent='لم يبدأ المسح. اسمح للمتصفح باستخدام الكاميرا أو اختر صورة QR.';}}
+async function runQualityCheck(){
+  if(!lastGood){$('#contrastReport').textContent='أنشئ رمزاً صالحاً أولاً.';return;}
+  $('#contrastReport').textContent='جارٍ اختبار فك الرمز بعد تصغيره…';await scanCurrentQR();
+  if($('#scanResult').hidden)$('#contrastReport').textContent+=' الاختبار لم ينجح؛ استخدم تبايناً أعلى، هامشاً آمناً، وشعاراً أصغر أو أزله.';
+  else $('#contrastReport').textContent+=' اجتاز الرمز اختبار فك القراءة المصغّر؛ يظل الاختبار الفعلي على الطباعة موصى به.';
+}
 /* ================= TOASTS ================= */
 function toast(msg,kind,opts){
   kind=kind||'ok';opts=opts||{};
@@ -1994,7 +2180,7 @@ function initObservers(){
       }
     });
   },{rootMargin:'-40% 0px -55% 0px'});
-  ['generator','templates','history','features','faq'].forEach(id=>{const s=document.getElementById(id);if(s)secIo.observe(s);});
+  ['generator','qr-tools','templates','history','features','faq'].forEach(id=>{const s=document.getElementById(id);if(s)secIo.observe(s);});
   let ticking=false;
   window.addEventListener('scroll',()=>{
     if(ticking)return;ticking=true;
@@ -2032,6 +2218,21 @@ function bindUI(){
   [['vcardGiven','given'],['vcardFamily','family'],['vcardOrg','org'],['vcardTitle','title'],['vcardPhone','phone'],['vcardEmail','email'],['vcardUrl','url']].forEach(([id,key])=>{
     $('#'+id).addEventListener('input',e=>{state.data.vcard[key]=e.target.value;scheduleRender();});
   });
+  $('#smsCC').innerHTML=CC.map(c=>'<option value="'+c[0]+'">'+c[1]+' +'+c[0]+'</option>').join('');
+  $('#smsCC').addEventListener('change',e=>{state.data.sms.cc=e.target.value;renderNow();});
+  [['smsPhone','phone','sms'],['smsMsg','msg','sms'],['locLat','lat','location'],['locLon','lon','location'],['locLabel','label','location'],['emailTo','to','email'],['emailSubject','subject','email'],['emailBody','body','email'],['eventTitle','title','event'],['eventStart','start','event'],['eventEnd','end','event'],['eventLocation','location','event'],['eventDesc','description','event']].forEach(([id,key,type])=>$('#'+id).addEventListener('input',e=>{state.data[type][key]=e.target.value;scheduleRender();}));
+  $('#batchFile').addEventListener('change',e=>prepareBatchFile(e.target.files[0]));
+  $('#batchRun').addEventListener('click',createBatchZip);
+  $('#batchSample').addEventListener('click',()=>saveBlob(new Blob(['name,payload\r\nWebsite,https://example.com\r\nContact,mailto:hello@example.com\r\n'],{type:'text/csv;charset=utf-8'}),'qr-batch-sample.csv'));
+  $('#scanCurrent').addEventListener('click',scanCurrentQR);
+  $('#scanCamera').addEventListener('click',startScanCamera);
+  $('#scanStop').addEventListener('click',stopScanCamera);
+  $('#scanFile').addEventListener('change',e=>scanFile(e.target.files[0]));
+  $('#scanCopy').addEventListener('click',async()=>{(await copyText($('#scanText').textContent))?toast('تم نسخ محتوى الرمز','ok'):toast('تعذّر النسخ','warn');});
+  $('#qualityCheck').addEventListener('click',runQualityCheck);
+  window.addEventListener('pagehide',stopScanCamera);
+
+
   $('#passToggle').addEventListener('click',()=>{
     const inp=$('#wifiPass'),show=inp.type==='password';
     inp.type=show?'text':'password';
