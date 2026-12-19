@@ -481,6 +481,8 @@ noscript .ns{display:block;background:var(--red-s);color:var(--red);text-align:c
   .pill-2{inset-inline-end:-12px}
   .workspace{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"data" "preview" "style"}
   .preview-col{position:static}
+  /* منع التكبير التلقائي للحقول الصغيرة في الجوال دون تعطيل تكبير الصفحة */
+  .inp,select.inp,textarea.inp,.search-wrap .inp{font-size:16px}
   #mobileBar{display:flex}
   body.bar-on{--bar-offset:80px;padding-bottom:80px}
   body.bar-on #mobileBar{transform:none}
@@ -711,7 +713,7 @@ footer{background:#062722;border-top:3px solid #176553}
             <label for="waPhone">رقم الهاتف</label>
             <div class="phone-grid">
               <div>
-                <select class="inp" id="waCC" aria-label="مفتاح الدولة" style="padding-inline-end:30px;font-size:13.5px"></select>
+                <select class="inp" id="waCC" aria-label="مفتاح الدولة" style="padding-inline-end:30px"></select>
               </div>
               <input class="inp" id="waPhone" type="tel" inputmode="tel" dir="ltr" maxlength="24" placeholder="+249 91 234 5678" autocomplete="off">
             </div>
