@@ -713,9 +713,10 @@ footer{background:#062722;border-top:3px solid #176553}
               <div>
                 <select class="inp" id="waCC" aria-label="مفتاح الدولة" style="padding-inline-end:30px;font-size:13.5px"></select>
               </div>
-              <input class="inp" id="waPhone" type="tel" inputmode="tel" dir="ltr" maxlength="16" placeholder="5X XXX XXXX" autocomplete="off">
+              <input class="inp" id="waPhone" type="tel" inputmode="tel" dir="ltr" maxlength="24" placeholder="+249 91 234 5678" autocomplete="off">
             </div>
             <p class="field-err" id="waErr" hidden></p>
+            <p class="hint">اختر مفتاح الدولة وأدخل الرقم المحلي، أو اكتب الرقم الدولي كاملاً مع +، مثل +249 91 234 5678.</p>
           </div>
           <div class="field">
             <label for="waMsg">نص الرسالة (اختياري) <span class="count" id="waMsgCount">0/600</span></label>
@@ -757,7 +758,7 @@ footer{background:#062722;border-top:3px solid #176553}
         <!-- رسالة SMS -->
         <div class="type-form" id="form-sms" hidden>
           <div class="form-title">رسالة نصية جاهزة للإرسال</div>
-          <div class="field"><label for="smsPhone">رقم المستلم</label><div class="phone-grid"><select class="inp" id="smsCC" aria-label="مفتاح الدولة لرسالة SMS"></select><input class="inp" id="smsPhone" type="tel" inputmode="tel" dir="ltr" maxlength="24" placeholder="5X XXX XXXX" autocomplete="tel"></div><p class="field-err" id="smsErr" role="alert" hidden></p></div>
+          <div class="field"><label for="smsPhone">رقم المستلم</label><div class="phone-grid"><select class="inp" id="smsCC" aria-label="مفتاح الدولة لرسالة SMS"></select><input class="inp" id="smsPhone" type="tel" inputmode="tel" dir="ltr" maxlength="24" placeholder="+249 91 234 5678" autocomplete="tel"></div><p class="field-err" id="smsErr" role="alert" hidden></p><p class="hint">اختر مفتاح الدولة وأدخل الرقم المحلي، أو اكتب الرقم الدولي كاملاً مع +.</p></div>
           <div class="field"><label for="smsMsg">نص الرسالة (اختياري)</label><textarea class="inp" id="smsMsg" maxlength="500" rows="3" placeholder="اكتب الرسالة التي ستظهر في تطبيق الرسائل"></textarea></div>
           <p class="hint">يفتح تطبيق الرسائل مع الرقم والنص جاهزين؛ لا تُرسل الرسالة تلقائياً.</p>
         </div>
@@ -1159,18 +1160,6 @@ footer{background:#062722;border-top:3px solid #176553}
 </section>
 
 
-<section class="section section-tint" id="roadmap">
-  <div class="container">
-    <div class="sec-head reveal"><span class="eyebrow">أفكار للتطوير</span><h2>ميزات أُضيفت بناءً على اقتراحاتكم</h2><p class="lead">أصبحت هذه الأدوات متاحة الآن داخل المولّد، مع معالجة محلية للبيانات في متصفحك.</p></div>
-    <div class="feat-grid">
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#2563EB;--tcs:#EAF0FE">▦</span><h3>SMS والموقع الجغرافي</h3><p>أنشئ رسالة SMS جاهزة أو رابط خرائط GPS من الإحداثيات. اختر نوع الرمز في المولّد.</p></article>
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#D97706;--tcs:#FCF1E2">✉</span><h3>البريد الإلكتروني والتقويم</h3><p>جهّز رسالة mailto أو بطاقة موعد iCalendar (VEVENT) قابلة للاستيراد في التطبيقات المتوافقة.</p></article>
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#7C3AED;--tcs:#F1EBFD">▤</span><h3>توليد جماعي</h3><p>استورد CSV وأنشئ حتى 100 صورة QR متناسقة في ملف ZIP واحد، دون رفع الملف.</p></article>
-      <article class="feat reveal"><span class="tpl-ic" style="--tc:#128C7E;--tcs:#E4F3F0">▧</span><h3>الفحص قبل الطباعة</h3><p>اختبر فك الرمز الحالي أو اقرأ صورة بالكاميرا/الملف، مع نسبة تباين وتنبيهات قابلة للتنفيذ.</p></article>
-    </div>
-  </div>
-</section>
-
 <!-- ===== FAQ ===== -->
 <section class="section" id="faq" style="padding-top:20px">
   <div class="container">
@@ -1416,13 +1405,22 @@ function getQR(payload,ecc){
 /* ================= PAYLOAD ================= */
 const wifiEsc=s=>String(s).replace(/([\\;,:\"])/g,'\\$1');
 const vcardEsc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
-function normalizeInternationalPhone(raw){
+function normalizeInternationalPhone(raw,defaultCC=''){
   const value=String(raw||'').trim();if(!value)return '';
   if(!/^\+?[0-9().\-\s]+$/.test(value))return null;
   const d=value.replace(/\D/g,'');
   const asE164=digits=>/^[1-9]\d{7,14}$/.test(digits)?'+'+digits:null;
-  if(value.startsWith('+'))return asE164(d);
-  if(d.startsWith('00'))return asE164(d.slice(2));
+  const normalizeE164=digits=>{
+    if(digits.startsWith('966')){const national=digits.slice(3);return /^5\d{8}$/.test(national)||/^1[1-467]\d{7}$/.test(national)?'+966'+national:null;}
+    return asE164(digits);
+  };
+  if(value.startsWith('+'))return normalizeE164(d);
+  if(d.startsWith('00'))return normalizeE164(d.slice(2));
+  if(defaultCC){
+    const national=d.replace(/^0+/,'');
+    if(national.startsWith(defaultCC)&&national.length>defaultCC.length+6)return normalizeE164(national);
+    return normalizeE164(defaultCC+national);
+  }
   if(d.startsWith('0')){
     const national=d.slice(1);
     const saudi=/^5\d{8}$/.test(national)||/^1[1-467]\d{7}$/.test(national);
@@ -1430,11 +1428,7 @@ function normalizeInternationalPhone(raw){
     if(/^9\d{8}$/.test(national))return '+249'+national;
     return null;
   }
-  if(d.startsWith('966')){
-    const national=d.slice(3);
-    return /^5\d{8}$/.test(national)||/^1[1-467]\d{7}$/.test(national)?'+966'+national:null;
-  }
-  return asE164(d);
+  return normalizeE164(d);
 }
 const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
 function icsDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?null:d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
@@ -1461,10 +1455,10 @@ function buildPayload(){
   if(t==='whatsapp'){
     const raw=(d.wa.phone||'').trim();
     if(!raw) return {ok:false,silent:true};
-    let digits=raw.replace(/\D/g,'').replace(/^0+/,'');
-    if(digits.length<7) return {ok:false,err:'أدخل رقم هاتف صحيح (٧ أرقام على الأقل)',field:'wa'};
+    const phone=normalizeInternationalPhone(raw,d.wa.cc);
+    if(!phone)return {ok:false,err:'أدخل رقماً دولياً صحيحاً مع رمز الدولة، مثل +249 91 234 5678',field:'wa'};
     const msg=(d.wa.msg||'').trim();
-    return {ok:true,payload:'https://wa.me/'+d.wa.cc+digits+(msg?'?text='+encodeURIComponent(msg):'')};
+    return {ok:true,payload:'https://wa.me/'+phone.slice(1)+(msg?'?text='+encodeURIComponent(msg):'')};
   }
   if(t==='text'){
     const v=d.text||'';
@@ -1492,8 +1486,8 @@ function buildPayload(){
   }
   if(t==='sms'){
     const c=d.sms||{},phone=(c.phone||'').trim();if(!phone)return {ok:false,silent:true};
-    const digits=phone.replace(/\D/g,'').replace(/^0+/,'');if(!/^[+0-9().\-\s]+$/.test(phone)||digits.length<6||digits.length>15)return {ok:false,err:'تحقّق من رقم المستلم',field:'sms',input:'smsPhone'};
-    const msg=(c.msg||'').trim();return {ok:true,payload:'sms:+'+encodeURIComponent(c.cc+digits)+(msg?'?body='+encodeURIComponent(msg):'')};
+    const normalizedPhone=normalizeInternationalPhone(phone,c.cc);if(!normalizedPhone)return {ok:false,err:'أدخل رقماً دولياً صحيحاً مع رمز الدولة، مثل +249 91 234 5678',field:'sms',input:'smsPhone'};
+    const msg=(c.msg||'').trim();return {ok:true,payload:'sms:'+normalizedPhone+(msg?'?body='+encodeURIComponent(msg):'')};
   }
   if(t==='location'){
     const c=d.location||{},lat=String(c.lat||'').trim(),lon=String(c.lon||'').trim();if(!lat&&!lon)return {ok:false,silent:true};
