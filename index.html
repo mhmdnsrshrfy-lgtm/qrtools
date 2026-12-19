@@ -746,11 +746,11 @@ footer{background:#062722;border-top:3px solid #176553}
             <div class="field"><label for="vcardTitle">المسمى الوظيفي</label><input class="inp" id="vcardTitle" dir="auto" maxlength="100" autocomplete="organization-title" placeholder="المسمى الوظيفي"></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="vcardPhone">رقم الهاتف</label><input class="inp" id="vcardPhone" type="tel" inputmode="tel" dir="ltr" maxlength="30" autocomplete="tel" placeholder="+966 5X XXX XXXX"></div>
+            <div class="field"><label for="vcardPhone">رقم الهاتف</label><input class="inp" id="vcardPhone" type="tel" inputmode="tel" dir="ltr" maxlength="30" autocomplete="tel" placeholder="+249 91 234 5678"></div>
             <div class="field"><label for="vcardEmail">البريد الإلكتروني</label><input class="inp" id="vcardEmail" type="email" inputmode="email" dir="ltr" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
           </div>
           <div class="field"><label for="vcardUrl">الموقع الإلكتروني</label><input class="inp" id="vcardUrl" type="url" inputmode="url" dir="ltr" maxlength="300" autocomplete="url" placeholder="https://example.com"></div>
-          <p class="hint">الاسم الأول مطلوب؛ بقية الحقول اختيارية. رقم الهاتف، إن أُدخل، يجب أن يكون سعودياً (05xxxxxxxx أو +9665xxxxxxxx، ويدعم أرقام الهاتف الثابت السعودية).</p>
+          <p class="hint">الاسم الأول مطلوب؛ بقية الحقول اختيارية. اكتب الرقم بصيغة دولية مع + ورمز الدولة، مثل +249 91 234 5678 للسودان؛ وتُقبل أيضاً أرقام السعودية المحلية (05xxxxxxxx) والثابتة.</p>
           <p class="field-err" id="vcardErr" role="alert" hidden></p>
         </div>
 
@@ -1185,7 +1185,7 @@ footer{background:#062722;border-top:3px solid #176553}
       </div>
       <div class="faq-item reveal" style="--d:1">
         <button class="faq-q" aria-expanded="false">كيف أشارك بيانات جهة اتصال؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="faq-a"><div><p>اختر «جهة اتصال»، وأدخل الاسم الأول وأي بيانات أخرى تريد مشاركتها، ثم نزّل الرمز. يقبل حقل الهاتف أرقام السعودية فقط؛ وتكون البطاقة مرئية لمن يمسح الرمز. تتوفر أيضاً أنواع SMS والموقع والبريد والتقويم، وأدوات CSV والماسح وفحص الطباعة.</p></div></div>
+        <div class="faq-a"><div><p>اختر «جهة اتصال»، وأدخل الاسم الأول وأي بيانات أخرى تريد مشاركتها، ثم نزّل الرمز. يقبل حقل الهاتف الأرقام الدولية بصيغة E.164، ومنها السودان، كما يقبل الأرقام السعودية المحلية؛ وتكون البطاقة مرئية لمن يمسح الرمز. تتوفر أيضاً أنواع SMS والموقع والبريد والتقويم، وأدوات CSV والماسح وفحص الطباعة.</p></div></div>
       </div>
       <div class="faq-item reveal" style="--d:1">
         <button class="faq-q" aria-expanded="false">هل تنتهي صلاحية الرموز المولّدة؟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1414,20 +1414,27 @@ function getQR(payload,ecc){
   return qr;
 }
 /* ================= PAYLOAD ================= */
-const wifiEsc=s=>String(s).replace(/([\\;,:"])/g,'\\$1');
+const wifiEsc=s=>String(s).replace(/([\\;,:\"])/g,'\\$1');
 const vcardEsc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
-function normalizeSaudiPhone(raw){
+function normalizeInternationalPhone(raw){
   const value=String(raw||'').trim();if(!value)return '';
   if(!/^\+?[0-9().\-\s]+$/.test(value))return null;
-  const d=value.replace(/\D/g,'');if(value.startsWith('+')&&!d.startsWith('966'))return null;let national='';
-  if(d.startsWith('00966'))national=d.slice(5);
-  else if(d.startsWith('966'))national=d.slice(3);
-  else if(d.startsWith('0'))national=d.slice(1);
-  else national=d;
-  if(!/^\d{9}$/.test(national))return null;
-  const mobile=/^5\d{8}$/.test(national);
-  const landline=/^1[1-467]\d{7}$/.test(national);
-  return mobile||landline?'+966'+national:null;
+  const d=value.replace(/\D/g,'');
+  const asE164=digits=>/^[1-9]\d{7,14}$/.test(digits)?'+'+digits:null;
+  if(value.startsWith('+'))return asE164(d);
+  if(d.startsWith('00'))return asE164(d.slice(2));
+  if(d.startsWith('0')){
+    const national=d.slice(1);
+    const saudi=/^5\d{8}$/.test(national)||/^1[1-467]\d{7}$/.test(national);
+    if(saudi)return '+966'+national;
+    if(/^9\d{8}$/.test(national))return '+249'+national;
+    return null;
+  }
+  if(d.startsWith('966')){
+    const national=d.slice(3);
+    return /^5\d{8}$/.test(national)||/^1[1-467]\d{7}$/.test(national)?'+966'+national:null;
+  }
+  return asE164(d);
 }
 const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
 function icsDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?null:d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
@@ -1468,8 +1475,8 @@ function buildPayload(){
     const c=d.vcard||{},given=(c.given||'').trim(),family=(c.family||'').trim();
     if(!given)return {ok:false,silent:true};
     const phone=(c.phone||'').trim(),email=(c.email||'').trim(),rawUrl=(c.url||'').trim();
-    const saudiPhone=phone?normalizeSaudiPhone(phone):'';
-    if(phone&&!saudiPhone)return {ok:false,err:'أدخل رقماً سعودياً صالحاً فقط، مثل 05XXXXXXXX أو +9665XXXXXXXX (وتُقبل أرقام الهاتف الثابت السعودية)',field:'vcard',input:'vcardPhone'};
+    const normalizedPhone=phone?normalizeInternationalPhone(phone):'';
+    if(phone&&!normalizedPhone)return {ok:false,err:'أدخل رقماً دولياً صحيحاً بصيغة +رمز الدولة، مثل +249 91 234 5678، أو رقماً سعودياً محلياً مثل 05XXXXXXXX',field:'vcard',input:'vcardPhone'};
     if(email&&!validEmail(email))
       return {ok:false,err:'أدخل بريداً إلكترونياً صحيحاً',field:'vcard',input:'vcardEmail'};
     const url=normalizeVCardUrl(rawUrl);
@@ -1477,7 +1484,7 @@ function buildPayload(){
     const lines=['BEGIN:VCARD','VERSION:3.0','N:'+vcardEsc(family)+';'+vcardEsc(given)+';;;','FN:'+vcardEsc([given,family].filter(Boolean).join(' '))];
     if(c.org?.trim())lines.push('ORG:'+vcardEsc(c.org.trim()));
     if(c.title?.trim())lines.push('TITLE:'+vcardEsc(c.title.trim()));
-    if(saudiPhone)lines.push('TEL;TYPE=VOICE:'+vcardEsc(saudiPhone));
+    if(normalizedPhone)lines.push('TEL;TYPE=VOICE:'+vcardEsc(normalizedPhone));
     if(email)lines.push('EMAIL;TYPE=INTERNET:'+vcardEsc(email));
     if(url)lines.push('URL:'+vcardEsc(url));
     lines.push('END:VCARD');
