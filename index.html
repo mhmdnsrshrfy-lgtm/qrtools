@@ -1362,10 +1362,8 @@ const qrCache=new Map();
 const HAS_P2D = typeof Path2D !== 'undefined';
 /* ================= LIB LOADER ================= */
 const LIB_URLS=[
-  'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js',
-  'https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js',
-  'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.js',
-  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'
+  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
+  'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'
 ];
 const JSQR_URLS=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
 const JSZIP_URLS=['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'];
@@ -1443,14 +1441,33 @@ function normalizeVCardUrl(raw){
   if(!/^[a-z][a-z0-9+.-]*:/i.test(value))value='https://'+value;
   try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null;}catch(e){return null;}
 }
+function normalizeQRCodeUrl(raw){
+  let value=String(raw||'').trim();if(!value)return null;
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(value))value='https://'+value;
+  const scheme=value.match(/^([a-z][a-z0-9+.-]*):/i)?.[1].toLowerCase();
+  if(scheme==='http'||scheme==='https'){
+    if(/\s/.test(value))return null;
+    try{const u=new URL(value);return u.hostname&&!u.username&&!u.password?u.href:null;}catch(e){return null;}
+  }
+  if(scheme==='mailto'){
+    if(/\s/.test(value))return null;
+    try{const u=new URL(value),recipients=u.pathname.split(',').map(decodeURIComponent);return recipients.length&&recipients.every(validEmail)?value:null;}catch(e){return null;}
+  }
+  if(scheme==='tel'){
+    const match=value.slice(4).match(/^([+0-9().\-\s]+?)(;ext=\d+)?$/i);if(!match)return null;
+    const phone=normalizeInternationalPhone(match[1]);return phone?'tel:'+phone+(match[2]||''):null;
+  }
+  return null;
+}
 function buildPayload(){
   const t=state.type, d=state.data;
   if(t==='url'){
-    let v=(d.url||'').trim();
-    if(!v) return {ok:false,silent:true};
-    if(/\s/.test(v)) return {ok:false,err:'الرابط يجب ألا يحتوي على مسافات',field:'url'};
-    if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v)) v='https://'+v;
-    return {ok:true,payload:v};
+    const raw=(d.url||'').trim();
+    if(!raw) return {ok:false,silent:true};
+    if(/\s/.test(raw)&&!/^tel:/i.test(raw)) return {ok:false,err:'الرابط يجب ألا يحتوي على مسافات',field:'url'};
+    const payload=normalizeQRCodeUrl(raw);
+    if(!payload)return {ok:false,err:'أدخل رابطاً صالحاً من الأنواع http أو https أو mailto أو tel',field:'url'};
+    return {ok:true,payload};
   }
   if(t==='whatsapp'){
     const raw=(d.wa.phone||'').trim();
@@ -1777,26 +1794,28 @@ async function saveToHistory(){
   if(!lastGood||saveBusy)return;
   saveBusy=true;
   const btn=$('#btnSave');btn.classList.add('loading');
+  const snapshot={good:lastGood,type:state.type,data:JSON.parse(JSON.stringify(state.data)),style:{...state.style,ecc:effEcc()},logoDataUrl:state.logo.dataUrl,logoImg:state.logo.img,logoSize:state.logo.size,logoPad:state.logo.pad};
   try{
-    if(history.some(r=>r.payload===lastGood.payload&&JSON.stringify(r.style)===JSON.stringify(state.style)&&!!r.logo===!!state.logo.dataUrl)){
+    if(history.some(r=>r.payload===snapshot.good.payload&&JSON.stringify(r.style)===JSON.stringify(snapshot.style)&&!!r.logo===!!snapshot.logoDataUrl)){
       toast('هذا الرمز محفوظ مسبقاً بنفس المظهر','info',{action:{label:'عرض السجل',fn:()=>$('#history').scrollIntoView({behavior:'smooth'})}});
       return;
     }
-    const logoStored=state.logo.dataUrl?{dataUrl:await downscaleLogo(state.logo.dataUrl),size:state.logo.size,pad:state.logo.pad}:null;
+    let logoStored=null;
+    if(snapshot.logoDataUrl){const dataUrl=await downscaleLogo(snapshot.logoDataUrl);if(!dataUrl)throw new Error('logo');logoStored={dataUrl,size:snapshot.logoSize,pad:snapshot.logoPad};}
     const rec={
-      id:uid(),ts:Date.now(),type:state.type,
-      title:autoTitle(state.type,lastGood.payload,state.data),
-      payload:lastGood.payload,
-      data:JSON.parse(JSON.stringify(state.data)),
-      style:{...state.style,ecc:effEcc()},
+      id:uid(),ts:Date.now(),type:snapshot.type,
+      title:autoTitle(snapshot.type,snapshot.good.payload,snapshot.data),
+      payload:snapshot.good.payload,
+      data:snapshot.data,
+      style:snapshot.style,
       logo:logoStored,
-      thumb:makeCanvas(160,lastGood.qr).toDataURL('image/png')
+      thumb:makeCanvas(160,snapshot.good.qr,snapshot.style,snapshot.logoImg).toDataURL('image/png')
     };
     history.unshift(rec);
     if(history.length>24)history.length=24;
     persist();renderHistory();
     toast('حُفظ الرمز في سجلّك المحلي','ok',{action:{label:'عرض',fn:()=>$('#history').scrollIntoView({behavior:'smooth'})}});
-  }catch(e){toast('تعذّر الحفظ — قد تكون مساحة التخزين ممتلئة','danger');}
+  }catch(e){toast(e.message==='logo'?'تعذّرت معالجة الشعار؛ أعد تحميله ثم حاول الحفظ':'تعذّر الحفظ — قد تكون مساحة التخزين ممتلئة','danger');}
   finally{saveBusy=false;btn.classList.remove('loading');}
 }
 /* ================= HISTORY ================= */
@@ -1904,8 +1923,8 @@ function seedIfFirst(){
     history.unshift(
       mk('url','https://nasr.digital',{url:'https://nasr.digital',wa:{cc:'966',phone:'',msg:''},text:'',wifi:{ssid:'',pass:'',enc:'WPA',hidden:false}},
         {...DEFAULT_STYLE},Date.now()-3*3600e3,'موقع Nasr Digital'),
-      mk('wifi','WIFI:T:WPA;S:Nasr-Office;P:Nasr@2026;;',{url:'',wa:{cc:'966',phone:'',msg:''},text:'',wifi:{ssid:'Nasr-Office',pass:'Nasr@2026',enc:'WPA',hidden:false}},
-        {...DEFAULT_STYLE,fg:'#0F3D33',dots:'square',eyes:'square'},Date.now()-26*3600e3,'واي فاي المكتب')
+      mk('wifi','WIFI:T:WPA;S:EXAMPLE-ONLY;P:DEMO-ONLY-NOT-A-REAL-PASSWORD;;',{url:'',wa:{cc:'966',phone:'',msg:''},text:'',wifi:{ssid:'EXAMPLE-ONLY',pass:'DEMO-ONLY-NOT-A-REAL-PASSWORD',enc:'WPA',hidden:false}},
+        {...DEFAULT_STYLE,fg:'#0F3D33',dots:'square',eyes:'square'},Date.now()-26*3600e3,'شبكة تجريبية (بيانات غير حقيقية)')
     );
     history.sort((a,b)=>b.ts-a.ts);
     persist();
@@ -2081,22 +2100,34 @@ async function prepareBatchFile(file){
     if(ni<0||pi<0)throw new Error('يجب أن يحتوي الصف الأول عمودين باسم name وpayload.');
     const raw=rows.slice(1).filter(r=>r[pi]?.trim());if(!raw.length)throw new Error('لا توجد بيانات في عمود payload.');if(raw.length>100)throw new Error('الحد الأقصى 100 رمز في الملف الواحد.');
     if(raw.some(r=>r[pi].length>3000))throw new Error('لا يمكن أن يتجاوز محتوى الرمز الواحد 3000 حرف.');
-    batchRows=raw.map((r,i)=>({name:(r[ni]||`QR-${i+1}`).trim()||`QR-${i+1}`,payload:r[pi].trim()}));
+    const candidates=raw.map((r,i)=>({name:(r[ni]||`QR-${i+1}`).trim()||`QR-${i+1}`,payload:r[pi].trim()})),ecc=effEcc();
+    for(let i=0;i<candidates.length;i++){
+      try{candidates[i].qr=getQR(candidates[i].payload,ecc);candidates[i].ecc=ecc;}
+      catch(e){throw new Error(`تعذّر ترميز الرمز رقم ${fmtAr(i+1)}؛ قلّل طول محتواه أو قسّمه إلى رموز أصغر.`);}
+    }
+    batchRows=candidates;
     btn.disabled=false;status.textContent=`تم التحقق من ${fmtAr(batchRows.length)} صفوف. أنشئ ملف ZIP لتنزيل صور PNG.`;
   }catch(e){status.textContent=e.message||'تعذّر قراءة الملف.';}
 }
 async function createBatchZip(){
   if(!batchRows.length)return;const btn=$('#batchRun'),status=$('#batchStatus');btn.disabled=true;btn.classList.add('loading');
   try{
-    const JSZip=await loadGlobal('JSZip',JSZIP_URLS),zip=new JSZip();
+    const JSZip=await loadGlobal('JSZip',JSZIP_URLS),style={...state.style,ecc:effEcc()},logo=state.logo.img,prepared=[];
     for(let i=0;i<batchRows.length;i++){
-      const item=batchRows[i],qr=getQR(item.payload,effEcc()),cv=makeCanvas(512,qr,state.style);
+      const item=batchRows[i];let qr;
+      try{qr=item.ecc===style.ecc&&item.qr?item.qr:getQR(item.payload,style.ecc);}
+      catch(e){throw new Error(`تعذّر ترميز الرمز رقم ${fmtAr(i+1)}؛ قلّل طول محتواه أو قسّمه إلى رموز أصغر.`);}
+      prepared.push({item,qr});
+    }
+    const zip=new JSZip();
+    for(let i=0;i<prepared.length;i++){
+      const {item,qr}=prepared[i],cv=makeCanvas(512,qr,style,logo);
       const blob=await canvasBlob(cv);zip.file(String(i+1).padStart(3,'0')+'-'+safeFilePart(item.name)+'.png',await fileBlob(blob));
       status.textContent=`جارٍ إنشاء الرمز ${fmtAr(i+1)} من ${fmtAr(batchRows.length)}…`;
     }
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}});
     saveBlob(blob,'qr-batch-'+new Date().toISOString().slice(0,10)+'.zip');status.textContent=`اكتمل إنشاء ${fmtAr(batchRows.length)} رمزاً في ملف ZIP.`;toast('تم تنزيل مجموعة رموز QR','ok');
-  }catch(e){status.textContent='تعذّر إنشاء الملف. تحقّق من حجم المحتوى واتصالك ثم أعد المحاولة.';toast('تعذّر إنشاء ملف ZIP','danger');}
+  }catch(e){const msg=e.message?.startsWith('تعذّر ترميز الرمز رقم ')?e.message:'تعذّر إنشاء الملف. تحقّق من حجم المحتوى واتصالك ثم أعد المحاولة.';status.textContent=msg;toast('تعذّر إنشاء ملف ZIP','danger');}
   finally{btn.disabled=false;btn.classList.remove('loading');}
 }
 async function getScanner(){return await loadGlobal('jsQR',JSQR_URLS);}
@@ -2110,9 +2141,9 @@ async function scanCurrentQR(){
     if(result)showScanResult(result.data);else $('#scanStatus').textContent='لم يتمكن الفاحص من فك الرمز بعد التصغير؛ جرّب لوناً أعلى تبايناً أو إزالة الشعار.';
   }catch(e){$('#scanStatus').textContent='تعذّر تحميل مكتبة القراءة. تحقّق من الاتصال ثم أعد المحاولة.';}
 }
-async function scanFile(file){if(!file)return;$('#scanStatus').textContent='جارٍ قراءة الصورة محلياً…';$('#scanResult').hidden=true;
-  try{await getScanner();const url=URL.createObjectURL(file),img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight)),cv=$('#scanCanvas');cv.width=Math.max(1,Math.round(img.naturalWidth*scale));cv.height=Math.max(1,Math.round(img.naturalHeight*scale));const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);const im=cx.getImageData(0,0,cv.width,cv.height),result=decodeImageData(im.data,cv.width,cv.height);if(result)showScanResult(result.data);else $('#scanStatus').textContent='لم يُعثر على QR واضح في الصورة. جرّب صورة أوضح وبإضاءة جيدة.';
-  }catch(e){$('#scanStatus').textContent='تعذّرت قراءة الصورة أو صيغة الملف.';}}
+async function scanFile(file){if(!file)return;$('#scanStatus').textContent='جارٍ قراءة الصورة محلياً…';$('#scanResult').hidden=true;let url=null;
+  try{await getScanner();url=URL.createObjectURL(file);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight)),cv=$('#scanCanvas');cv.width=Math.max(1,Math.round(img.naturalWidth*scale));cv.height=Math.max(1,Math.round(img.naturalHeight*scale));const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height),result=decodeImageData(im.data,cv.width,cv.height);if(result)showScanResult(result.data);else $('#scanStatus').textContent='لم يُعثر على QR واضح في الصورة. جرّب صورة أوضح وبإضاءة جيدة.';
+  }catch(e){$('#scanStatus').textContent='تعذّرت قراءة الصورة أو صيغة الملف.';}finally{if(url)URL.revokeObjectURL(url);}}
 function stopScanCamera(){if(scanRaf)cancelAnimationFrame(scanRaf);scanRaf=0;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}const v=$('#scanVideo');v.pause();v.srcObject=null;v.hidden=true;$('#scanCamera').disabled=false;const stop=$('#scanStop');if(stop)stop.disabled=true;}
 async function startScanCamera(){
   if(!navigator.mediaDevices?.getUserMedia){$('#scanStatus').textContent='الكاميرا غير متاحة؛ استخدم HTTPS ومتصفحاً يدعم getUserMedia أو اختر صورة.';return;}
